@@ -97,6 +97,32 @@ th{background:var(--paper2)}
 .fr .val{display:none;width:100%;margin-top:8px;font:inherit;font-size:15px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .fr.on .val{display:block}
 .fr textarea.val{min-height:120px;resize:vertical}
+/* [2026-12-02] 초안 점검기(유사도·검색·사실 표시) — 브라우저 안에서만 계산, 서버로 보내지 않음 */
+.toc a.tool{background:var(--lime);color:var(--ink)}
+.ck2{display:grid;gap:10px;margin-top:10px}
+.ck2 label{display:block;font-weight:700;font-size:15px}
+.ck2 input,.ck2 textarea,.ck2 select{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.ck2 textarea{min-height:110px;resize:vertical}
+.ck2 .row2{display:grid;gap:10px}
+@media (min-width:640px){.ck2 .row2{grid-template-columns:1fr 1fr}}
+.btn{border:0;border-radius:99px;background:var(--rep);color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 22px;cursor:pointer;margin-top:12px}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.score div{flex:1 1 140px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.score b{display:block;font-size:26px;line-height:1.2}
+.score span{font-size:13.5px;color:var(--mute)}
+ul.res{list-style:none;padding-left:0}
+ul.res li{padding:6px 0;border-bottom:1px solid var(--line2)}
+ul.res li::before{font-weight:800;margin-right:6px}
+ul.res li.ok::before{content:"✓";color:var(--rep)}
+ul.res li.no::before{content:"✗";color:var(--err)}
+ul.res li.mid::before{content:"!";color:var(--orange)}
+.hlv{background:#FFFDF8;border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.9;white-space:pre-wrap}
+.hlv .s-ov{background:#FFE58A}
+.hlv .m-need{background:var(--err);color:#fff;border-radius:4px;padding:0 3px}
+.hlv .m-ban{color:var(--err);font-weight:800;text-decoration:underline wavy}
+.hlv .m-num{border-bottom:2px solid #2B6CB0}
+.hlv .m-q{color:#6B3FA0;font-weight:700}
+.legend{font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0}
 .prep{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--rep-s);font-size:14.5px}
 .prep b{display:block;margin-bottom:2px}
 .prep ul{margin:0;padding-left:18px}
@@ -124,9 +150,9 @@ th{background:var(--paper2)}
     <h2 id="how-h">이렇게 쓰세요, 4단계</h2>
     <div class="steps">
       <div class="step"><span class="n">1</span><b>메모 3줄</b><p><b style="display:inline;font-size:inherit">무엇을 · 언제(어디서) · 왜</b>를 한 줄씩 적어 주세요. 사진이 있으면 함께 준비해 주세요.</p></div>
-      <div class="step"><span class="n">2</span><b>AI 초안</b><p>아래 6가지 중 내 기사에 맞는 프롬프트를 [복사]한 뒤, [ ] 칸을 채워 AI에 붙여 넣어 주세요.</p></div>
+      <div class="step"><span class="n">2</span><b>AI 초안</b><p>아래 6가지 중 내 기사에 맞는 프롬프트를 [복사]한 뒤, [ ] 칸을 채워 AI에 붙여 넣어 주세요. 보도자료가 있으면 같이 넣을 수 있어요.</p></div>
       <div class="step"><span class="n">3</span><b>직접 확인</b><p>이름·숫자·날짜·인용을 하나씩 확인하고, <b style="display:inline;font-size:inherit">[확인 필요]</b> 표시를 모두 고치거나 지운 뒤, 내 말투로 다듬어 주세요.</p></div>
-      <div class="step"><span class="n">4</span><b>올리기</b><p>맨 아래 체크리스트로 점검한 뒤 뉴스등록을 눌러 주세요. 편집국 확인 후 실립니다(평일 10~17시 승인).</p></div>
+      <div class="step"><span class="n">4</span><b>올리기</b><p><a href="#tool">초안 점검기</a>와 체크리스트로 확인한 뒤 뉴스등록을 눌러 주세요. 편집국 확인 후 실립니다(평일 10~17시 승인).</p></div>
     </div>
 <pre class="memo" style="margin-top:14px">무엇을: [우리 가게가 / 내가] [어떤 일을] 한다
 언제·어디서: [날짜], [장소]
@@ -140,7 +166,8 @@ th{background:var(--paper2)}
     <p class="mute" style="margin-top:4px">하나를 고르면 그 종류만 보여요.</p>
     <div class="toc">
       <a href="#store"><span class="n">01</span>가게·매장 소식</a><a href="#column"><span class="n">02</span>전문가 칼럼</a><a href="#company"><span class="n">03</span>기업·단체 소식</a><a href="#event"><span class="n">04</span>행사·지역 소식</a><a href="#culture"><span class="n">05</span>문화·예술</a><a href="#interview"><span class="n">06</span>인물 인터뷰</a>
-      <a href="#check" class="chk"><span class="n">07</span>올리기 전 체크리스트</a>
+      <a href="#tool" class="tool"><span class="n">07</span>초안 점검기</a>
+      <a href="#check" class="chk"><span class="n">08</span>올리기 전 체크리스트</a>
     </div>
   </nav>
 
@@ -466,8 +493,32 @@ th{background:var(--paper2)}
   </details>
 </section>
 
-  <section class="block" id="check" aria-labelledby="check-h">
+  <section class="block" id="tool" aria-labelledby="tool-h">
     <p class="kick">07</p>
+    <h2 id="tool-h">초안 점검기</h2>
+    <p>AI가 쓴 초안을 붙여 넣고 <b>점검하기</b>를 누르세요.</p>
+    <div class="ck2">
+      <label>핵심 단어 1개<input id="t-key" type="text" placeholder="검색창에 칠 말 · 예: 인천개인회생"></label>
+      <label>제목<input id="t-title" type="text"></label>
+      <label>본문<textarea id="t-body" style="min-height:200px"></textarea></label>
+      <details class="ex" style="margin-top:0"><summary>보도자료와 겹치는지 보기 (선택)</summary><div class="exb"><textarea id="t-src" aria-label="보도자료 원문" placeholder="AI에 넣었던 보도자료를 붙여 넣기"></textarea></div></details>
+    </div>
+    <button type="button" class="btn" id="t-run">점검하기</button>
+    <div id="t-out" hidden>
+      <div class="score"><div><b id="t-seo">-</b><span>검색 점수</span></div><div><b id="t-sim">-</b><span>보도자료와 겹침</span></div><div><b id="t-need">-</b><span>고칠 곳</span></div></div>
+      <h3>고칠 것</h3>
+      <ul class="res" id="t-res"></ul>
+      <h3>본문</h3>
+      <p class="legend"><span><span style="background:#FFE58A;padding:0 4px">노란색</span> 보도자료와 겹침</span><span style="color:var(--err);font-weight:800">빨간색 고치기</span><span style="border-bottom:2px solid #2B6CB0">밑줄 맞는지 확인</span></p>
+      <div class="hlv" id="t-hl"></div>
+      <h3>AI에게 고쳐 달라고 하기</h3>
+      <p class="mute">복사해서 초안을 쓴 AI 창에 붙여 넣으세요.</p>
+      <div class="pbox"><button type="button" class="copy" data-copy="p-fix" aria-label="고쳐 달라는 프롬프트 복사">복사</button><pre id="p-fix" class="prompt"></pre></div>
+    </div>
+  </section>
+
+  <section class="block" id="check" aria-labelledby="check-h">
+    <p class="kick">08</p>
     <h2 id="check-h">올리기 전 체크리스트</h2>
     <p>뉴스등록을 누르기 전에 위에서부터 하나씩 확인해 주세요. 체크 표시는 이 화면에서만 보이고 저장되지 않아요.</p>
     <p class="warn">AI는 사실과 다른 내용을 만들 수 있어요. 이름·숫자·날짜·인용은 반드시 직접 확인하세요.</p>
@@ -547,6 +598,12 @@ th{background:var(--paper2)}
       prep: ['기사에 이름·사진·답변을 실어도 되는지 대상자에게 동의 받기'] }
   };
   var QA = '\n  Q1. [ ]\n  A1. [ ]\n  Q2. [ ]\n  A2. [ ]\n  (필요한 만큼 이어서)';
+  var SRC_RULES = [
+    '- 사실(이름·숫자·날짜·인용)은 원문 그대로 두고, 원문에 없는 내용은 [확인 필요]로 남겨 주세요.',
+    '- 원문 문장을 그대로 옮기거나 단어만 바꾸지 마세요. 문장 순서, 주어와 서술어 위치, 문단 전개를 새로 짜서 원문과 다른 글로 써 주세요.',
+    '- 원문의 홍보 문구(최고, 혁신적, 독보적 등)는 빼고 확인할 수 있는 사실만 남겨 주세요.',
+    '- 같은 보도자료를 다른 매체도 받았다고 생각하고, 이 기사만의 첫 문장과 제목을 써 주세요.',
+    '- 마지막에 원문과 비슷하게 남은 문장이 있으면 따로 알려 주세요.'].join('\n');
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
 
   Object.keys(F).forEach(function (id) {
@@ -559,12 +616,14 @@ th{background:var(--paper2)}
     if (!ul) return;
     if (h3 && h3.tagName === 'H3') h3.textContent = '넣을 정보 고르기 · 체크한 항목만 프롬프트에 들어가요';
     var box = el('div', 'fields'), rows = [];
-    F[id].f.forEach(function (f, k) {
+    // [2026-12-02] 모든 종류 공통: 가진 자료(보도자료·소개 글)를 넣으면 원문 규칙이 함께 붙는다
+    F[id].f.concat([['보도자료·소개 글 (있으면)', 0, 'PDF·사진은 AI 창에 첨부', 'src']]).forEach(function (f, k) {
       var row = el('div', 'fr'), lab = el('label', 'ck'), cb = el('input');
       cb.type = 'checkbox'; cb.checked = !!f[1];
       var sp = el('span', null, f[0]); if (f[2]) sp.appendChild(el('span', 'hint', f[2]));
       lab.appendChild(cb); lab.appendChild(sp);
-      var v = el(f[3] === 'area' ? 'textarea' : 'input', 'val'); if (v.tagName === 'INPUT') v.type = 'text';
+      var v = el(f[3] ? 'textarea' : 'input', 'val'); if (v.tagName === 'INPUT') v.type = 'text';
+      if (f[3] === 'src') v.setAttribute('data-src', '');
       v.placeholder = '적으면 프롬프트에 바로 들어가요'; v.setAttribute('aria-label', f[0] + ' 내용');
       row.appendChild(lab); row.appendChild(v); box.appendChild(row);
       rows.push({ f: f, cb: cb, v: v, row: row });
@@ -575,13 +634,15 @@ th{background:var(--paper2)}
     var live = el('p', 'live', '');
     pre.parentNode.parentNode.insertBefore(live, pre.parentNode);
     function build() {
-      var on = 0, memo = rows.filter(function (r) { r.row.classList.toggle('on', r.cb.checked); return r.cb.checked; }).map(function (r) {
+      var on = 0, src = '', memo = rows.filter(function (r) { r.row.classList.toggle('on', r.cb.checked); return r.cb.checked; }).map(function (r) {
         on++;
         var val = r.v.value.trim();
+        if (r.f[3] === 'src') { src = val || '[여기에 붙여 넣기 / 첨부한 파일을 참고]'; return null; }
         if (r.f[3] === 'area') return '- ' + r.f[0] + ':' + (val ? '\n' + val.replace(/^/gm, '  ') : QA);
         return '- ' + r.f[0] + ': ' + (val || '[ ]');
-      });
-      pre.textContent = head + '\n\n■ 내 메모\n' + (memo.join('\n') || '- (체크한 항목이 없어요. 위에서 넣을 정보를 골라 주세요)') + '\n\n' + rules;
+      }).filter(function (x) { return x !== null; });
+      pre.textContent = head + '\n\n■ 내 메모\n' + (memo.join('\n') || '- (체크한 항목이 없어요. 위에서 넣을 정보를 골라 주세요)') +
+        (src ? '\n\n■ 보도자료(원문)\n' + src + '\n\n■ 보도자료를 쓸 때 규칙\n' + SRC_RULES : '') + '\n\n' + rules;
       live.textContent = '체크한 ' + on + '개 항목이 아래 프롬프트에 들어가 있어요. 적은 내용은 바로 반영돼요.';
     }
     rows.forEach(function (r) { r.cb.addEventListener('change', build); r.v.addEventListener('input', build); });
@@ -605,6 +666,82 @@ th{background:var(--paper2)}
   });
   var hid = location.hash.slice(1);
   show(ids.indexOf(hid) >= 0 ? hid : 'store', ids.indexOf(hid) >= 0);
+})();
+</script>
+<script>
+/* [2026-12-02] 초안 점검기(사장 지시: 간편·가독성 우선). 브라우저 안에서만 계산, 저장·전송 없음.
+   shortcut: 겹침은 글자 5개 묶음 비교라 뜻만 같은 다른 말은 못 잡음 — 고쳐 달라는 프롬프트가 구조를 바꾸게 함 */
+(function(){
+  var $ = function (i) { return document.getElementById(i); };
+  if (!$('t-run')) return;
+  var LEN = { store: 800, company: 800, event: 800, culture: 800, column: 1200, interview: 1200 };
+  var BAN = ['업계 최고', '국내 1위', '최고', '1위', '유일', '최초', '독보적', '보장', '100%', '무조건', '최저가', '완벽', '완치', '특효', '획기적', '부작용 없'];
+  var norm = function (s) { return s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase(); };
+  function grams(s) { var n = norm(s), g = {}; for (var i = 0; i + 5 <= n.length; i++) g[n.substr(i, 5)] = 1; return g; }
+  function overlap(s, G) { var g = grams(s), t = 0, h = 0; for (var k in g) { t++; if (G[k]) h++; } return t ? h / t : 0; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var MARK = new RegExp('(\\[확인 필요\\]|' + BAN.join('|') + ')|("[^"\\n]{1,200}"|“[^”\\n]{1,200}”|\\d[\\d,.]*\\s*(?:%|원|만원|억|명|개|곳|세트|건|년|월|일|시|분|회|층|평)?)', 'g');
+  function mark(s) { return esc(s).replace(MARK, function (m, fix) { return fix ? '<span class="m-need">' + m + '</span>' : '<span class="m-num">' + m + '</span>'; }); }
+  function sentences(t) { return t.match(/[^.?!\n]+[.?!]?|\n+/g) || []; }
+  function curType() { var s = document.querySelector('section.type:not([hidden])'); return s ? s.id : 'store'; }
+
+  $('t-run').addEventListener('click', function () {
+    var type = curType(), key = $('t-key').value.trim(), title = $('t-title').value.trim(), body = $('t-body').value.replace(/\r/g, '').trim();
+    // 보도자료 칸이 비었으면 위 프롬프트의 '보도자료' 칸에 넣은 글을 그대로 씀
+    var srcBox = document.querySelector('#' + type + ' .fr.on textarea[data-src]'), src = $('t-src').value.trim() || (srcBox ? srcBox.value.trim() : '');
+    var todo = [], fix = [], pts = 0, max = 0;
+    function chk(ok, w, msg, fx, half) { max += w; if (ok) { pts += w; return; } if (half) pts += w / 2; todo.push([half ? 'mid' : 'no', msg]); if (fx) fix.push(fx); }
+    var paras = body.split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
+    var lead = paras[0] || '', len = body.replace(/\s/g, '').length, k = norm(key), all = title + body;
+
+    var tl = title.length;
+    chk(tl >= 20 && tl <= 40, 10, '제목을 30~40자로 (지금 ' + tl + '자)', '제목을 30~40자로 다시 지어 주세요.', tl > 40 && tl <= 50);
+    var bad = (title.match(/[^0-9A-Za-z가-힣\s,\/\-]/g) || []).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    chk(!bad.length, 10, '제목에서 ' + bad.join(' ') + ' 빼기', '제목에서 ' + bad.join(' ') + ' 를 빼 주세요. 쉼표·슬래시·마이너스만 쓸 수 있어요.');
+    if (k) {
+      var kp = norm(title).indexOf(k), kc = norm(body).split(k).length - 1, kin = paras.filter(function (p) { return norm(p).indexOf(k) >= 0; }).length;
+      chk(kp >= 0 && kp <= 12, 20, '제목 앞쪽에 "' + key + '" 넣기', '제목 앞쪽에 "' + key + '"를 넣어 주세요.', kp > 12);
+      chk(norm(lead).indexOf(k) >= 0, 10, '첫 문단에 "' + key + '" 넣기', '첫 문단에 "' + key + '"를 자연스럽게 넣어 주세요.');
+      var many = kc > Math.max(6, paras.length * 2);
+      chk(!many && (!paras.length || kin / paras.length >= 0.4), 10, many ? '"' + key + '" 반복 줄이기 (' + kc + '번)' : '"' + key + '"를 문단마다 한 번씩', many ? '"' + key + '"가 너무 많이 반복돼요. 줄여 주세요.' : '"' + key + '"를 문단마다 자연스럽게 한 번씩 넣어 주세요.', true);
+    } else todo.push(['mid', '핵심 단어를 적으면 더 자세히 봐요']);
+    var ll = lead.replace(/\s/g, '').length;
+    chk(ll >= 50 && ll <= 220, 10, '첫 문단을 2~3문장으로', '첫 문단을 누가·언제·어디서·무엇을·왜가 담긴 2~3문장으로 줄여 주세요.', ll > 0);
+    chk(len >= LEN[type], 15, '본문을 ' + LEN[type] + '자 이상으로 (지금 ' + len + '자)', '본문을 ' + LEN[type] + '자 이상으로 늘려 주세요. 모르는 내용은 지어내지 말고 [확인 필요]로 남겨 주세요.', len >= LEN[type] * 0.7);
+    var ends = body.match(/[가-힣]{2}다\./g) || [], cnt = {}, top = 0, tw = '';
+    ends.forEach(function (e) { cnt[e] = (cnt[e] || 0) + 1; if (cnt[e] > top) { top = cnt[e]; tw = e.slice(0, -1); } });
+    chk(ends.length < 5 || top / ends.length < 0.35, 5, '"' + tw + '" 끝맺음이 ' + top + '번 — 바꾸기', '"' + tw + '"처럼 같은 끝맺음이 반복되지 않게 바꿔 주세요.', true);
+    var bans = BAN.filter(function (w) { return all.indexOf(w) >= 0; });
+    bans = bans.filter(function (w) { return !bans.some(function (o) { return o !== w && o.indexOf(w) >= 0; }); });
+    if (/!/.test(all)) bans.push('!');
+    chk(!bans.length, 10, '빼기: ' + bans.join(', '), '"' + bans.join('", "') + '"를 빼고 확인된 사실로 바꿔 주세요.');
+    var need = (all.match(/\[확인 필요\]/g) || []).length;
+    if (need) todo.push(['no', '[확인 필요] ' + need + '곳 직접 채우기']);
+    if (/"[^"\n]+"|“[^”\n]+”/.test(body)) todo.push(['mid', '따옴표 속 말이 실제로 한 말인지 확인']);
+
+    var G = src ? grams(src) : null, ov = [], sim = '-';
+    if (G) {
+      var sv = overlap(body, G); sim = Math.round(sv * 100) + '%';
+      sentences(body).forEach(function (s) { if (s.trim().length > 15 && overlap(s, G) >= 0.5) ov.push(s.trim()); });
+      if (sv > 0.3 || ov.length) todo.push([sv > 0.5 ? 'no' : 'mid', '보도자료와 ' + sim + ' 겹쳐요 — 노란 문장 다시 쓰기']);
+      if (ov.length) fix.push('아래 문장은 보도자료와 너무 비슷해요. 사실은 그대로 두고 문장 순서와 구조를 새로 써 주세요.\n' + ov.map(function (s) { return '  · ' + s; }).join('\n'));
+    }
+
+    $('t-hl').innerHTML = sentences(body).map(function (s) { var h = mark(s); return G && s.trim().length > 15 && overlap(s, G) >= 0.5 ? '<span class="s-ov">' + h + '</span>' : h; }).join('') || '(본문이 비어 있어요)';
+    $('t-seo').textContent = max ? Math.round(pts / max * 100) + '점' : '-';
+    $('t-sim').textContent = sim;
+    $('t-need').textContent = todo.filter(function (t) { return t[0] === 'no'; }).length + '곳';
+    var ul = $('t-res'); ul.innerHTML = '';
+    if (!todo.length) todo.push(['ok', '고칠 곳이 없어요. 체크리스트만 보고 올리세요.']);
+    todo.forEach(function (r) { var li = document.createElement('li'); li.className = r[0]; li.textContent = r[1]; ul.appendChild(li); });
+    $('p-fix').textContent = fix.length
+      ? '아래 기사 초안을 고쳐 주세요. 이름·숫자·날짜·인용은 바꾸지 말고, 모르는 내용은 [확인 필요]로 남겨 주세요.\n\n■ 고칠 점\n' +
+        fix.map(function (f, i) { return (i + 1) + '. ' + f; }).join('\n') + '\n\n■ 지금 초안\n제목: ' + title + '\n\n' + body +
+        '\n\n고친 제목, 본문, 태그 3~5개를 보여 주세요.'
+      : '고칠 점이 없어요.';
+    $('t-out').hidden = false;
+    $('t-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 })();
 </script>
 <script src="js/bxvis.js" defer data-page="kit"></script>
