@@ -128,6 +128,7 @@ ul.res li.mid::before{content:"!";color:var(--orange)}
 .prep ul{margin:0;padding-left:18px}
 .live{font-size:13.5px;color:var(--rep-d);font-weight:700;margin:6px 0 0}
 
+.ad-must{border-left-color:#d92d20!important;background:#fff4f2!important}.ad-tag{font-size:11px;color:#fff;background:#d92d20;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -165,9 +166,9 @@ ul.res li.mid::before{content:"!";color:var(--orange)}
     <h2 class="sr-h" style="font-size:20px;font-weight:800;margin:28px 0 0">내 기사에 맞는 프롬프트 고르기</h2>
     <p class="mute" style="margin-top:4px">하나를 고르면 그 종류만 보여요.</p>
     <div class="toc">
-      <a href="#store"><span class="n">01</span>가게·매장 소식</a><a href="#column"><span class="n">02</span>전문가 칼럼</a><a href="#company"><span class="n">03</span>기업·단체 소식</a><a href="#event"><span class="n">04</span>행사·지역 소식</a><a href="#culture"><span class="n">05</span>문화·예술</a><a href="#interview"><span class="n">06</span>인물 인터뷰</a>
-      <a href="#tool" class="tool"><span class="n">07</span>초안 점검기</a>
-      <a href="#check" class="chk"><span class="n">08</span>올리기 전 체크리스트</a>
+      <a href="#store"><span class="n">01</span>가게·매장 소식</a><a href="#column"><span class="n">02</span>전문가 칼럼</a><a href="#company"><span class="n">03</span>기업·단체 소식</a><a href="#event"><span class="n">04</span>행사·지역 소식</a><a href="#culture"><span class="n">05</span>문화·예술</a><a href="#interview"><span class="n">06</span>인물 인터뷰</a><a href="#promo"><span class="n">07</span>홍보 기사 <b class="ad-tag">AD</b></a>
+      <a href="#tool" class="tool"><span class="n">08</span>초안 점검기</a>
+      <a href="#check" class="chk"><span class="n">09</span>올리기 전 체크리스트</a>
     </div>
   </nav>
 
@@ -493,8 +494,49 @@ ul.res li.mid::before{content:"!";color:var(--orange)}
   </details>
 </section>
 
+<section class="type" id="promo" aria-labelledby="promo-h">
+  <p class="kick">07</p>
+  <h2 id="promo-h">홍보 기사 (모든 업종)</h2>
+  <p>내 가게·회사·브랜드의 <b>상품·서비스·이벤트를 알리는 기사</b>예요. 식당, 병원, 학원, 쇼핑몰, 보험, 부동산, 제조업 등 <b>어떤 업종이든</b> 같은 방식으로 쓸 수 있어요.</p>
+<blockquote class="ad-must"><p><b>꼭 지켜 주세요: 이 프롬프트로 만든 기사는 'AD(광고)'를 붙여 올려야 해요.</b><br>기사를 올릴 때 <b>기사유형 → '기사형 광고'</b>를 고르면 제목에 AD 표시가 붙어요(송출 가이드 STEP 5). 홍보 기사를 일반 기사처럼 올리면 승인이 늦어지거나 수정 요청이 갈 수 있어요.</p></blockquote>
+  <h3>넣을 정보 체크리스트</h3>
+  <ul class="chk"><li><label><input type="checkbox"> <span>회사·가게·브랜드 이름, 업종, 지역</span></label></li><li><label><input type="checkbox"> <span>알리고 싶은 상품·서비스·이벤트</span></label></li><li><label><input type="checkbox"> <span>특징(확인할 수 있는 사실만)</span></label></li><li><label><input type="checkbox"> <span>가격·혜택·기간(확정된 것만)</span></label></li><li><label><input type="checkbox"> <span>이용·구매·문의 방법</span></label></li></ul>
+  <h3>복사해 쓰는 프롬프트</h3>
+  <p class="mute">ChatGPT·Claude·Gemini 어디서나 똑같이 쓸 수 있어요. [ ] 칸만 채워 통째로 붙여 넣고, 모르는 칸은 비워 두세요.</p>
+  <div class="pbox">
+    <button type="button" class="copy" data-copy="p-promo" aria-label="홍보 기사 프롬프트 복사">복사</button>
+    <pre id="p-promo" class="prompt">당신은 인터넷 신문 '홍보 기사(기사형 광고)' 초안 작성을 돕는 편집 도우미입니다.
+아래 메모를 바탕으로, 광고 전단이 아니라 읽을거리가 있는 기사 형식의 초안을 써 주세요.
+
+■ 내 메모
+- 회사·가게·브랜드 이름: [ ]
+- 업종: [ ]
+- 지역: [ ]
+- 알리고 싶은 상품·서비스·이벤트: [ ]
+
+■ 지켜 주실 규칙
+1. 메모에 없는 사실(매출, 고객 수, 수상, 인증, 특허, 순위, 후기, 효과 수치)은 지어내지 마세요. 필요하면 [확인 필요]라고 적어 주세요.
+2. "최고", "1위", "유일", "최초", "독보적", "보장", "100%", "무조건", "최저가", "완벽" 같은 과장·보장 표현은 쓰지 마세요. 장점은 확인할 수 있는 사실(재료, 방식, 운영 기간, 가격)로 보여 주세요.
+3. 다른 회사·가게와 비교하거나 깎아내리지 마세요.
+4. 업종별 주의:
+   - 병원·의원·한의원·치과·시술: "완치", "특효", "부작용 없음", "효과 보장", 치료 전후 비교, 환자 후기·체험담을 쓰지 마세요.
+   - 건강식품·영양제: 병을 예방하거나 고친다는 표현을 쓰지 마세요.
+   - 화장품: 의약품처럼 치료 효과가 있다는 표현을 쓰지 마세요.
+   - 금융·보험·투자·코인·부동산: "수익 보장", "원금 보장", "확정 수익" 같은 표현을 쓰지 마세요.
+   - 법률·세무: "100% 승소", "무조건 해결" 같은 표현을 쓰지 마세요.
+5. 기사 문체(~했다, ~이다)로 쓰고, 첫 문단은 "누가, 무엇을, 언제부터, 왜"가 드러나는 소식으로 시작해 주세요. "지금 바로 구매하세요" 같은 광고 문장으로 시작하지 마세요.
+6. 다음 순서로 써 주세요.
+   제목 후보 3개 → 부제 1~2줄 → 첫 문단(소식) → 본문 2~3문단(배경·특징·가격과 기간) → 대표·담당자의 말(제가 적은 경우만) → 이용·문의 방법 한 문단 → 회사 소개 1~2문장
+7. 제목은 30~40자로, 앞쪽에 지역·업종·이름을 넣어 주세요. 제목에는 쉼표(,), 슬래시(/), 마이너스(-) 외의 특수문자를 쓰지 마세요.
+8. 본문은 800~1,300자로 써 주세요.
+9. 글 맨 끝에 아래 세 가지를 따로 정리해 주세요.
+   ① 태그 후보 3~5개(띄어쓰기 없이, 쉼표로 구분)
+   ② 제가 직접 확인해야 할 항목(가격, 기간, 이름, 숫자)
+   ③ 안내 문장 그대로: "이 기사는 홍보 기사입니다. 브랜드경제신문에 올릴 때 기사유형을 '기사형 광고'로 골라 AD 표시를 붙여 주세요."</pre>
+  </div>
+</section>
   <section class="block" id="tool" aria-labelledby="tool-h">
-    <p class="kick">07</p>
+    <p class="kick">08</p>
     <h2 id="tool-h">초안 점검기</h2>
     <p>AI가 쓴 초안을 붙여 넣고 <b>점검하기</b>를 누르세요.</p>
     <div class="ck2">
@@ -518,7 +560,7 @@ ul.res li.mid::before{content:"!";color:var(--orange)}
   </section>
 
   <section class="block" id="check" aria-labelledby="check-h">
-    <p class="kick">08</p>
+    <p class="kick">09</p>
     <h2 id="check-h">올리기 전 체크리스트</h2>
     <p>뉴스등록을 누르기 전에 위에서부터 하나씩 확인해 주세요. 체크 표시는 이 화면에서만 보이고 저장되지 않아요.</p>
     <p class="warn">AI는 사실과 다른 내용을 만들 수 있어요. 이름·숫자·날짜·인용은 반드시 직접 확인하세요.</p>
@@ -595,7 +637,13 @@ ul.res li.mid::before{content:"!";color:var(--orange)}
       ['인물 이름·직함·소속', 1, '표기 방식은 본인에게 확인'], ['인터뷰 날짜·방식(만남 / 전화 / 서면)', 1, ''], ['이 사람을 소개하는 이유', 1, ''],
       ['약력·활동(본인이 확인해 준 것만)', 0, ''], ['실제 질문과 답(그대로 붙여 넣기)', 1, 'Q1. 질문 / A1. 답 순서로 붙여 넣어 주세요', 'area'],
       ['원하는 형식(Q&A형 / 이야기형)', 1, '']],
-      prep: ['기사에 이름·사진·답변을 실어도 되는지 대상자에게 동의 받기'] }
+      prep: ['기사에 이름·사진·답변을 실어도 되는지 대상자에게 동의 받기'] },
+    promo: { f: [
+      ['회사·가게·브랜드 이름', 1, '정식 이름'], ['업종', 1, '예: 치과, 학원, 수제 빵집, 보험 대리점'], ['지역(시·구·동)', 1, '검색에 걸리는 핵심 단어가 됩니다'],
+      ['알리고 싶은 상품·서비스·이벤트', 1, ''], ['특징(확인할 수 있는 사실만)', 1, '재료, 방식, 운영 기간 등'], ['가격·혜택·기간(확정된 것만)', 0, ''],
+      ['누구에게 좋은지(대상 고객)', 0, ''], ['이용·구매·문의 방법', 0, '홈페이지, 매장 위치 등'], ['대표·담당자가 실제로 한 말', 0, ''],
+      ['회사 소개(확인된 사실만)', 0, '설립연도·주요 사업 등']],
+      prep: ["올릴 때 기사유형 → '기사형 광고'를 골라 AD 표시 붙이기 (꼭)", '병원·건강식품·화장품·금융·부동산·법률은 업종별 광고 규칙이 따로 있어요. 효과·수익을 장담하는 말은 빼 주세요', '사진은 직접 찍었거나 사용 허락을 받은 것만'] }
   };
   var QA = '\n  Q1. [ ]\n  A1. [ ]\n  Q2. [ ]\n  A2. [ ]\n  (필요한 만큼 이어서)';
   var SRC_RULES = [
@@ -674,7 +722,7 @@ ul.res li.mid::before{content:"!";color:var(--orange)}
 (function(){
   var $ = function (i) { return document.getElementById(i); };
   if (!$('t-run')) return;
-  var LEN = { store: 800, company: 800, event: 800, culture: 800, column: 1200, interview: 1200 };
+  var LEN = { store: 800, promo: 800, company: 800, event: 800, culture: 800, column: 1200, interview: 1200 };
   var BAN = ['업계 최고', '국내 1위', '최고', '1위', '유일', '최초', '독보적', '보장', '100%', '무조건', '최저가', '완벽', '완치', '특효', '획기적', '부작용 없'];
   var norm = function (s) { return s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase(); };
   function grams(s) { var n = norm(s), g = {}; for (var i = 0; i + 5 <= n.length; i++) g[n.substr(i, 5)] = 1; return g; }
