@@ -149,6 +149,7 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
     <button id="pay-btn" type="button" class="mt-4 w-full min-h-[56px] rounded-xl bg-rep hover:bg-rep-dark disabled:bg-[#9DB8A8] disabled:cursor-not-allowed text-white text-[18px] font-extrabold" disabled>결제하기</button>
     <p id="pay-hint" class="mt-2 text-[14px] font-bold text-mute" hidden>위의 [필수] 동의에 체크하면 결제 버튼이 켜집니다.</p>
     <p id="pay-err" class="mt-2 text-[14px] font-bold text-[#B3261E]" role="alert"></p>
+    <a id="pay-kakao" href="https://pf.kakao.com/_xkCxkNX/chat" target="_blank" rel="noopener" data-cta="pay-kakao" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;border-radius:12px;background:#FEE500;color:#191919;font-size:16px;font-weight:800;text-decoration:none">결제 전에 카톡으로 물어보기</a>
     <a id="pay-back" href="/" class="mt-2 inline-flex items-center min-h-[44px] text-[14px] text-mute underline">상품 화면으로 돌아가기</a>
   </div>
 </main>
@@ -193,6 +194,7 @@ const MONTH_OPEN = true, MONTH_OPEN_DAY = '11월 12일';
 const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 openxgj38a 결제 UI 에 만든 이름, 2026-11-04: 네이버페이·카카오페이 등 간편결제 포함, 가상계좌 제외). 이전 LINKPAY_link_openxzla2
 (function () {
   var PHONE = '카카오톡 상담 채널', KAKAO = 'https://pf.kakao.com/_xkCxkNX/chat';   // [2026-11-23] 사장 번호 대신
+  function step(k) { (window.BXQ = window.BXQ || []).push(k); if (window.BXVIS) window.BXVIS.sec(k); }   // [2026-12-03 사장 지시 ㉣] 결제 단계 기록(bxvis.js 가 늦게 떠도 BXQ 로 넘김)
   var PLANS = {
     standard: { amount: 22000, name: '브랜드경제신문 기자단 Standard 멤버십', label: '기자단 Standard · 월' },   // [2026-11-16] 기사만·주 2회
     month: { amount: 55000, name: '브랜드경제신문 기자단 월간 멤버십', label: '기자단 Pro · 월' },
@@ -321,6 +323,12 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
     go0.className = 'mt-6 flex items-center justify-center w-full min-h-[56px] rounded-xl bg-rep hover:bg-rep-dark text-white text-[18px] font-extrabold';
     go0.setAttribute('data-cta', 'price-login');
     $('#plan-desc').after(go0);
+    var kk0 = document.createElement('a'); kk0.href = KAKAO; kk0.target = '_blank'; kk0.rel = 'noopener'; kk0.textContent = '가입 전에 카톡으로 물어보기';   // [2026-12-03 사장 지시 ㉢]
+    kk0.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;border-radius:12px;background:#FEE500;color:#191919;font-size:16px;font-weight:800;text-decoration:none'; kk0.setAttribute('data-cta', 'price-kakao');
+    go0.after(kk0);
+    step('pay-plan');
+    [].forEach.call(document.querySelectorAll('a[data-sw]'), function (a) { a.addEventListener('click', function () { step('pay-login'); }); });
+    go0.addEventListener('click', function () { step('pay-login'); });
     return;
   }
   if (!isOM && LG && LG.t) needWho = false;
@@ -419,7 +427,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
     warmServer();
     if (btn.disabled || S.go || S.busy) return;   // 중복 클릭 무시
     $('#pay-err').textContent = '';
-    S.go = true; mark('click'); sync();
+    S.go = true; mark('click'); sync(); step('pay-card');
     proceed();
   });
   function agreeSetup(pk) {   // [2026-11-16] 기자단: 정보 먼저 → 동의 2개(약관·환불·CMS / 개인정보)
@@ -438,11 +446,11 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
       ? '<b>[필수] 이용약관·환불정책·카드 CMS 결제 동의</b> — ' + T + '을 확인했으며, 매월 ' + seoulDay() + '일 ' + won(PLANS[pk].amount) + '(VAT 포함)이 등록한 카드로 자동 결제되는 것에 동의합니다. 해지는 다음 결제일 3영업일 전까지 신청해 주세요.'
       : '<b>[필수] 이용약관·환불정책 동의</b> — ' + T + '을 확인했으며 동의합니다.';
     box.hidden = false; if (who) box.parentNode.insertBefore(box, who.nextSibling);
-    $('#all-agree').addEventListener('change', function () { var v = this.checked; ['#terms-agree', '#bill-agree'].forEach(function (q) { var e = $(q); if (e) e.checked = v; }); sync(); });
+    $('#all-agree').addEventListener('change', function () { var v = this.checked; if (v) step('pay-agree'); ['#terms-agree', '#bill-agree'].forEach(function (q) { var e = $(q); if (e) e.checked = v; }); sync(); });
   }
   function shell(pk) {
     var plan = PLANS[pk];
-    S.pk = pk;
+    S.pk = pk; step('pay-order');
     $('#pay-load').hidden = true; $('#pay-bad').hidden = true; $('#pay-main').hidden = false;
     $('#s-name').textContent = plan.label + (renew ? ' (재결제)' : '');
     $('#s-rc').textContent = rc || '확인 중…';

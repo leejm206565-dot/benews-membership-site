@@ -73,6 +73,7 @@
   function seen() { return Math.round((vis + (since ? Date.now() - since : 0)) / 1000); }
   // 구역 시간
   var secs = {}, secT = {}, secOn = {};
+  (window.BXQ || []).forEach(function (k) { secs[k] = 1; });   // [2026-12-03] pay.html 이 먼저 남긴 결제 단계
   function secNow() { var o = {}; Object.keys(secT).forEach(function (k) { o[k] = secT[k] + (secOn[k] && since ? Date.now() - secOn[k] : 0); }); return o; }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
