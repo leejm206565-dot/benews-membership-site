@@ -7,7 +7,7 @@
 /* v10: 옛 오픈미디어 주소(/#openmedia, /#om-start, /#form-om_month 등)로 들어오면 신문사 창간 페이지의 같은 위치로 보낸다. 다른 무엇보다 먼저 실행 */
 (function(){try{var h=location.hash;if(/^#(openmedia|om-start|om-cases|om-more|form-om_month|om-form)$/.test(h)){location.replace('openmedia.html'+location.search+h);}}catch(e){}})();
 </script>
-<title>브경단 | 인터넷 신문 기자단 - 브랜드경제신문</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<title>브랜드경제신문 기자단 브경단 | 내 이름으로 쓰는 인터넷 신문 기사</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="description" content="인터넷 신문 기자단 브경단. 글을 못 써도 내 가게·내 일 소식을 내 이름의 기사로 쓰고, 편집국 확인 후 브랜드경제신문에 실려요.">
 <link rel="canonical" href="https://membership.openxcorp.co.kr/">
 <meta name="naver-site-verification" content="a5a29a401aaafc1056ceb151a46432b0d5f8018e" />
@@ -15,13 +15,13 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="브랜드경제신문 기자단">
 <meta property="og:url" content="https://membership.openxcorp.co.kr/">
-<meta property="og:title" content="브경단 | 인터넷 신문 브랜드경제신문 기자단">
+<meta property="og:title" content="브랜드경제신문 기자단 브경단">
 <meta property="og:description" content="인터넷 신문 기자단 브경단. 글을 못 써도 내 가게·내 일 소식을 내 이름의 기사로 쓰고, 편집국 확인 후 브랜드경제신문에 실려요.">
 <meta property="og:image" content="https://membership.openxcorp.co.kr/img/og-main-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="브경단 | 인터넷 신문 브랜드경제신문 기자단">
+<meta name="twitter:title" content="브랜드경제신문 기자단 브경단">
 <meta name="twitter:description" content="인터넷 신문 기자단 브경단. 글을 못 써도 내 가게·내 일 소식을 내 이름의 기사로 쓰고, 편집국 확인 후 브랜드경제신문에 실려요.">
 <meta name="twitter:image" content="https://membership.openxcorp.co.kr/img/og-main-v2.jpg">
 <meta name="theme-color" content="#F6F2E9">
@@ -1812,8 +1812,8 @@ a.rv-card:hover .rv-t{text-decoration:underline;text-underline-offset:3px}
 <header class="hdr">
   <div class="wrap">
     <a href="/" class="logo" id="logo-home">
-      <img src="img/h20230814091122_bf69e5.webp" alt="브랜드경제신문" width="350" height="80">
-      <span>운영: 주식회사 오픈엑스</span>
+      <img src="img/bgd_logo_h.webp" alt="브경단" width="212" height="80">
+      <span>브랜드경제신문 기자단</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#process" data-cta="nav-reporter">기자단</a><a href="openmedia.html" data-cta="nav-openmedia">신문사창간</a><a href="#major" data-cta="nav-major">메이저언론사</a><a href="/pay?p=month" class="pay-go" data-plan="month" data-cta="nav-price">가격</a><a href="#benefits" data-cta="nav-benefits">혜택</a><a href="#faq" data-cta="nav-faq">질문</a><a href="https://www.benews.co.kr" target="_blank" rel="noopener" data-cta="nav-benews">브랜드경제신문</a><a href="/my.html" data-cta="nav-my">내 기자실</a>
@@ -1824,6 +1824,7 @@ a.rv-card:hover .rv-t{text-decoration:underline;text-underline-offset:3px}
     <a href="#process" data-cta="navm-reporter">기자단</a><a href="openmedia.html" data-cta="navm-openmedia">신문사창간</a><a href="#major" data-cta="navm-major">메이저언론사</a><a href="/pay?p=month" class="pay-go" data-plan="month" data-cta="navm-price">가격</a><a href="#benefits" data-cta="navm-benefits">혜택</a><a href="#faq" data-cta="navm-faq">질문</a><a href="https://www.benews.co.kr" target="_blank" rel="noopener" data-cta="navm-benews">브랜드경제신문</a><a href="/my.html" data-cta="navm-my">내 기자실</a>
   </nav>
 </header>
+<script>/* [2026-12-03 사장 지시] 결제한 회원(내 기자실에서 확인된 브라우저)은 위쪽 가입 버튼 대신 내 기자실로 */try{if(localStorage.getItem("bx:member")==="1")document.querySelectorAll('[data-cta="nav-apply"]').forEach(function(a){a.classList.remove("pay-go");a.href="/my.html";a.textContent="내 기자실로 가기";a.setAttribute("data-cta","nav-my-member");});}catch(e){}</script>
 
 <main id="top">
 
@@ -1833,8 +1834,8 @@ a.rv-card:hover .rv-t{text-decoration:underline;text-underline-offset:3px}
     <div class="min-w-0">
       <p class="dateline"><b>브랜드경제신문 브경단</b><span class="serif">My name on the news</span></p>
       <!-- [2026-11-02 사장 결정] 가격 앞세운 "기사 1건 값으로 한 달 무제한" → 월 구독형 기사 송출(홍보 중심 + 소식도) -->
-      <!-- [2026-11-18 사장 지시] 대표 문구: 누구나 기자 / 사업·소식·칼럼을 300+ 언론사에 보도 --><h1 class="h1" style="font-size:clamp(30px,7.4vw,58px)">누구나,<br><span class="hl hl-n">기자</span>가 될 수 있습니다</h1>
-      <p class="hero-sub" style="margin-top:12px">내 사업 이야기, 동네 소식, 전문 칼럼까지.<br>내 이름의 기사로 <b>300+ 언론사</b>에 함께 보도하세요.</p>
+      <!-- [2026-12-03 사장 지시] 대표 문구 바꿈(옛: 누구나, 기자가 될 수 있습니다) --><h1 class="h1" style="font-size:clamp(30px,7.4vw,58px)">내 사업 이야기를,<br><span class="hl hl-n">기사</span>로 알리세요</h1>
+      <p class="hero-sub" style="margin-top:12px">가게 소식, 전문 칼럼, 행사 소식까지.<br>내 이름의 기사로 <b>300+ 언론사</b>에 함께 보도하세요.</p>
       <div class="hpl" aria-label="브경단 가입">
         <article class="hp-c hp-one">
           <p class="hp-k">BRAND ECONOMY REPORTERS<span class="hp-soon">월 2만원부터 · VAT 별도</span></p>
@@ -2354,6 +2355,8 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
   /* 로고 = 언제나 메인(href="/"). 이미 메인이면 새로 불러오지 않고 맨 위로 */
   (function () { var lg = document.getElementById('logo-home'); if (lg) lg.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} window.scrollTo({ top: 0, behavior: 'smooth' }); }); })();
 
+  /* [2026-12-03 사장 지시] 결제한 회원은 아래 고정 띠의 가입 버튼도 내 기자실로 */
+  try { if (localStorage.getItem('bx:member') === '1') $$('[data-cta="bar"]').forEach(function (a) { a.classList.remove('pay-go'); a.href = '/my.html'; a.textContent = '내 기자실'; a.setAttribute('data-cta', 'bar-my-member'); }); } catch (e) {}
   /* 결제 버튼 → 결제 화면 */
   $$('.pay-go').forEach(function (a) {
     var pl = a.getAttribute('data-plan') || '';

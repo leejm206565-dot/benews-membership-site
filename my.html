@@ -117,7 +117,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
 <div class="demo" id="demo" hidden><div class="wrap">미리보기 · 서버와 연결되지 않아요 ·
   <a href="?as=standard">Standard</a><a href="?as=pro">Pro</a><a href="?as=max">Max</a><a href="?as=new">결제 직후</a><a href="?as=card">기자증 신청 전</a><a href="?as=none">회원 아님</a><a href="?as=out">로그인 전</a></div></div>
 <header><div class="wrap">
-  <a href="/" aria-label="브경단 홈"><img src="img/h20230814091122_bf69e5.webp" alt="브랜드경제신문" width="350" height="80"></a>
+  <a href="/" aria-label="브경단 홈"><img src="img/bgd_logo_h.webp" alt="브경단" width="212" height="80"></a>
   <div class="who" id="who" hidden><span class="av" id="av">·</span><span id="who-name"></span></div>
 </div></header>
 
@@ -447,8 +447,9 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
 
   /* ---------- 화면 ---------- */
   function render() {
-    if (!ME) { view('#none'); $('#none-hi').textContent = (WHO && WHO.n) || '브경단'; who(); return; }
+    if (!ME) { if (!DEMO) ls('bx:member', null); view('#none'); $('#none-hi').textContent = (WHO && WHO.n) || '브경단'; who(); return; }
     view('#app'); who();
+    if (!DEMO) ls('bx:member', ME.status === '해지' ? null : '1');   // [2026-12-03 사장 지시] 결제 회원이면 홈 위쪽 버튼을 '내 기자실로 가기'로
     var m = ME, nm = m.name || (WHO && WHO.n) || '회원';
     $('#hi').textContent = nm;
     var b = $('#plan-badge'); b.textContent = m.status === '이용 중' ? m.plan : m.status; b.className = 'badge' + (m.status === '결제 실패' ? ' bad' : m.status === '해지' ? ' gray' : '');
@@ -511,7 +512,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     if (goNext()) { view('#loading'); return; }
     render();
   }
-  function logout() { ls('bx:my', null); ls('bx:mywho', null); ls('bx:demo', null); TOKEN = ''; ME = null; WHO = null; if (TEST) { location.href = '/my.html'; return; } if (DEMO) { location.href = '?as=out'; return; } gate(); }
+  function logout() { ls('bx:my', null); ls('bx:mywho', null); ls('bx:member', null); ls('bx:demo', null); TOKEN = ''; ME = null; WHO = null; if (TEST) { location.href = '/my.html'; return; } if (DEMO) { location.href = '?as=out'; return; } gate(); }
   Array.prototype.forEach.call(document.querySelectorAll('[data-logout]'), function (b) { b.addEventListener('click', logout); });
 
   /* ---------- 로그인 ---------- */
