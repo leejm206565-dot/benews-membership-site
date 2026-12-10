@@ -62,6 +62,9 @@ h2{font-size:17px;margin:0 0 10px;letter-spacing:-.02em}
 .opt{display:block;padding:14px;border-radius:12px;border:2px solid var(--line);background:#fff;margin-top:8px}
 .opt b{font-size:16px}.opt p{margin:4px 0 0;font-size:14px;color:var(--mute)}
 input.fld,select.fld,textarea.fld{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff}
+#pt-box input{width:100%;box-sizing:border-box;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px}
+#pt-list{margin:12px 0 0;padding:0 0 0 44px;max-height:420px;overflow:auto;border-top:1px solid var(--line)}
+#pt-list li{padding:9px 0;border-bottom:1px solid var(--line)}#pt-list a{color:inherit}
 .note{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 .err{color:var(--warn);font-weight:700;font-size:14px;margin:8px 0 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;font-size:14.5px;z-index:50;max-width:calc(100% - 32px)}
@@ -333,7 +336,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     <div class="line-item"><div><b>기자 계정 비밀번호 바꾸는 법</b><small>브랜드경제신문 로그인 → 내 이름 → 정보수정 → 비밀번호변경 · PDF 2쪽 (모든 요금제)</small></div><a class="btn line sm" href="/docs/password-guide.pdf" target="_blank" rel="noopener">PDF 보기</a></div><!-- [2026-11-26 사장 지시] -->
     <div class="line-item" id="major-card" hidden><div><b>네이버 뉴스 탭 기사 송출 가이드</b><small>Pro·Max 전용 · 네이버 뉴스에 실리는 메이저 언론사에 내 보도자료 내기 · 언론사 고르기 → 작성 요청서·사진 메일 → 입금 · 언론사별 이용료(VAT 별도) · 송출까지 1 영업일</small></div><a class="btn line sm" href="https://hazel-vein-8df.notion.site/41ec7506c83081f38e8df9892b5855ba" target="_blank" rel="noopener" data-cta="my-major">보기</a></div>
     <div class="line-item"><div><b>AI 기사 작성 프롬프트 팩</b><small>메모 3줄로 기사 초안을 만드는 6가지 틀</small></div><a class="btn line sm" href="/kit.html">보기</a></div>
-    <div class="line-item"><div><b>동시 보도 언론사 리스트</b><small>내 기사가 함께 실리는 제휴 언론사 목록</small></div><a class="btn line sm" href="https://omlist.openxcorp.co.kr/" target="_blank" rel="noopener" data-cta="my-omlist">보기</a></div><!-- [2026-11-20 사장 지시] -->
+    <div class="line-item"><div><b>동시 보도 언론사 리스트</b><small>내 기사가 함께 실리는 제휴 언론사 목록</small></div><button type="button" class="btn line sm" id="pt-btn" aria-expanded="false" aria-controls="pt-box" data-cta="my-omlist">보기</button></div><div id="pt-box" hidden><input id="pt-q" type="search" placeholder="언론사 이름 찾기" aria-label="언론사 이름 찾기" autocomplete="off"><p class="note">기사를 올릴 때 분류 3칸을 모두 골라 주세요. 제휴 언론사에 같은 분야가 없으면 그곳에는 실리지 않아요.</p><ol id="pt-list"></ol></div><!-- [2026-11-20 사장 지시] -->
   </section>
 
   <!-- [2026-11-20 사장 지시] 모든 요금제: 리뷰 쓰기(별점·내용만, 아이디는 가려서 공개) -->
@@ -613,6 +616,29 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     if (DEMO || !WHO) return;
     try { sessionStorage.setItem('bx:login', JSON.stringify({ n: WHO.n || '', e: WHO.e || '', ph: WHO.ph || '', t: TOKEN })); } catch (e) {}
   }); });
+  /* ---------- 동시 보도 언론사 리스트(2026-12-10): 로그인한 회원만 서버에서 받는다. 순서는 시트 '제휴언론사' 그대로 ---------- */
+  var ptList = null;
+  function ptDraw() {
+    var q = $('#pt-q').value.trim().toLowerCase(), ol = $('#pt-list'); ol.textContent = '';
+    ptList.forEach(function (x, i) {
+      if (q && x[0].toLowerCase().indexOf(q) < 0) return;
+      var li = document.createElement('li'), a = document.createElement('a'); li.value = i + 1;
+      a.textContent = x[0]; if (/^https?:\/\//.test(x[1])) { a.href = x[1]; a.target = '_blank'; a.rel = 'noopener'; }
+      li.appendChild(a); ol.appendChild(li);
+    });
+    if (!ol.children.length) ol.innerHTML = '<li style="list-style:none">찾는 언론사가 없어요.</li>';
+  }
+  $('#pt-q').addEventListener('input', ptDraw);
+  $('#pt-btn').addEventListener('click', function () {
+    var b = this, box = $('#pt-box');
+    if (!box.hidden) { box.hidden = true; b.textContent = '보기'; b.setAttribute('aria-expanded', 'false'); return; }
+    function open() { ptDraw(); box.hidden = false; b.disabled = false; b.textContent = '접기'; b.setAttribute('aria-expanded', 'true'); }
+    function fail(j) { b.disabled = false; b.textContent = '보기'; toast(errMsg(j || { error: 'server' })); }
+    if (ptList) { open(); return; }
+    if (DEMO) { ptList = [['예시 신문 1', ''], ['예시 신문 2', ''], ['예시 신문 3', '']]; open(); return; }
+    b.disabled = true; b.textContent = '불러오는 중';
+    api({ action: 'my_partners' }).then(function (j) { if (!j.ok || !j.list || !j.list.length) { fail(j.ok ? null : j); return; } ptList = j.list; open(); }).catch(function () { fail(); });
+  });
   /* ---------- 회원 연결(휴대폰 → 가입 이메일 확인 번호) ---------- */
   $('#lk-ph').addEventListener('input', function () { var d = this.value.replace(/\D/g, '').slice(0, 11); this.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7); });
   $('#lk-send').addEventListener('click', function () {
