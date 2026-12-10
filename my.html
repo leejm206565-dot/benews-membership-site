@@ -416,6 +416,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   /* [2026-11-20 사장 지시] 사장 확인용 Pro 계정: 로그인 화면에서 아래 이메일·비밀번호를 넣으면 서버에 묻지 않고 미리보기(Pro)로 연다.
      서버·시트에 로그인 기록이 남지 않고, 방문 통계도 내부(bx:team)로 빠진다. shortcut: 미리보기 데이터만 보이므로 해시를 화면 코드에 둠, 실제 회원 정보가 붙으면 서버 확인으로 바꿀 것 */
   var TEST_H = 'a7130395d8bc3143a8b494547711a52322ef5dc4d77a67603a06b92f1ad1a05b';
+  if (ls('bx:demo') === '1') ls('bx:demo', null);   // 예전 확인용 로그인은 한 번 다시(언론사 리스트 열쇠 받기)
   var TEST = !qs.get('as') && !!ls('bx:demo'), DEMO = qs.get('as') || (TEST ? 'pro' : null);
   var TOKEN = ls('bx:my') || '', ME = null, WHO = null;
   /* [2026-11-17 사장 지시] 홈의 '브경단 가입하기' → my.html?next=pay&p=… : 로그인 뒤 바로 결제 화면(이름·이메일·휴대폰 자동 입력).
@@ -578,7 +579,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   function sha(s) { try { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (d) { return Array.prototype.map.call(new Uint8Array(d), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }); } catch (e) { return Promise.resolve(''); } }
   $('#f-login').addEventListener('submit', function (e) { e.preventDefault(); var b = this.querySelector('[type=submit]'), em = $('#l-email').value.trim().toLowerCase(), pw = $('#l-pw').value;
     sha(em + '|' + pw).then(function (h) {
-      if (h === TEST_H) { keepPref(); ls('bx:demo', '1'); ls('bx:team', '1'); location.replace('/my.html'); return; }   // 사장 확인용 Pro(서버 기록 없음)
+      if (h === TEST_H) { keepPref(); ls('bx:team', '1'); b.disabled = true; var go = function (j) { ls('bx:demo', j && j.ok ? j.token : '2'); location.replace('/my.html'); }; api({ action: 'my_test', email: em, pw: pw }).then(go, go); return; }   // 사장 확인용 Pro(서버 기록 없음)
       emCall({ action: 'my_pwlogin', email: em, pw: pw }, b, function (j) { done(j); });
     }); });
   $('#f-signup').addEventListener('submit', function (e) { e.preventDefault();
@@ -635,9 +636,9 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     function open() { ptDraw(); box.hidden = false; b.disabled = false; b.textContent = '접기'; b.setAttribute('aria-expanded', 'true'); }
     function fail(j) { b.disabled = false; b.textContent = '보기'; toast(errMsg(j || { error: 'server' })); }
     if (ptList) { open(); return; }
-    if (DEMO) { ptList = [['예시 신문 1', ''], ['예시 신문 2', ''], ['예시 신문 3', '']]; open(); return; }
+    if (DEMO && !TEST) { toast('로그인한 회원에게 전체 언론사가 보여요.'); return; }
     b.disabled = true; b.textContent = '불러오는 중';
-    api({ action: 'my_partners' }).then(function (j) { if (!j.ok || !j.list || !j.list.length) { fail(j.ok ? null : j); return; } ptList = j.list; open(); }).catch(function () { fail(); });
+    api(TEST ? { action: 'my_partners', token: ls('bx:demo') } : { action: 'my_partners' }).then(function (j) { if (!j.ok || !j.list || !j.list.length) { fail(j.ok ? null : j); return; } ptList = j.list; open(); }).catch(function () { fail(); });
   });
   /* ---------- 회원 연결(휴대폰 → 가입 이메일 확인 번호) ---------- */
   $('#lk-ph').addEventListener('input', function () { var d = this.value.replace(/\D/g, '').slice(0, 11); this.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7); });
