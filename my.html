@@ -72,7 +72,6 @@ input.fld,select.fld,textarea.fld{width:100%;min-height:46px;border:2px solid va
 #acct-pop::backdrop{background:rgba(10,27,55,.55)}
 #acct-pop h2{margin:6px 0 8px;font-size:21px}#acct-pop p{margin:0 0 16px;color:var(--mute);font-size:15px;line-height:1.6}
 #acct-pop .btn{margin-top:8px}
-#mkt-pop{border:0;border-radius:18px;padding:26px 22px 20px;max-width:400px;width:calc(100% - 32px);text-align:center;color:var(--ink)}#mkt-pop::backdrop{background:rgba(10,27,55,.55)}#mkt-pop h2{margin:6px 0 8px;font-size:20px}#mkt-pop p{margin:0 0 16px;color:var(--mute);font-size:14.5px;line-height:1.6}#mkt-pop .btn{margin-top:8px}
 .chk.all{font-weight:800;font-size:14.5px;padding-bottom:8px;border-bottom:1px solid #e5e7eb}
 .gate{max-width:440px;margin:40px auto;text-align:center}
 .gate .card{padding:26px 22px}
@@ -151,7 +150,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
       <input class="fld" id="s-pw" type="password" autocomplete="new-password" placeholder="비밀번호 (영문·숫자 섞어 8자 이상)" maxlength="64">
       <label class="chk all"><input type="checkbox" id="s-all"> <span>전체 동의</span></label>
       <label class="chk"><input type="checkbox" id="s-agree" class="s-one"> <span>[필수] 개인정보 수집·이용 동의 <a href="privacy.html" target="_blank" rel="noopener">보기</a></span></label>
-      <label class="chk"><input type="checkbox" id="s-mkt" class="s-one"> <span>[선택] 혜택·이벤트 소식 받기 (이메일·문자·카톡)</span></label>
+      <label class="chk"><input type="checkbox" id="s-mkt" class="s-one"> <span>[선택] 혜택·이벤트 소식 받기</span></label>
       <button class="btn full" type="submit" id="s-send">이메일로 확인 번호 받기</button>
       <div id="s-step2" class="ef" hidden><input class="fld" id="s-code" inputmode="numeric" maxlength="6" placeholder="확인 번호 6자리"><button class="btn full" type="button" id="s-go">가입 완료</button></div>
     </form>
@@ -217,14 +216,6 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   <p><b>기자 계정 만들기</b>를 진행해 주세요.<br>1분이면 끝나고, 만들면 바로 기사를 쓸 수 있어요.</p>
   <button class="btn full" type="button" id="acct-pop-go">지금 기자 계정 만들기</button>
   <button class="btn line full" type="button" id="acct-pop-later">나중에 할게요</button>
-</dialog>
-<!-- [2026-12-14 사장 지시] 광고성 정보 수신 동의(선택): 아직 답하지 않은 회원에게 한 번만 -->
-<dialog id="mkt-pop" aria-labelledby="mkt-pop-h">
-  <div style="font-size:34px" aria-hidden="true">🎁</div>
-  <h2 id="mkt-pop-h">혜택·이벤트 소식을 받아 보시겠어요?</h2>
-  <p>[선택] 이메일·문자·카톡으로 보내 드려요.<br>언제든 끌 수 있어요.</p>
-  <button class="btn full" type="button" id="mkt-pop-yes">동의하고 받기</button>
-  <button class="btn line full" type="button" id="mkt-pop-no">받지 않을게요</button>
 </dialog>
 <main id="app" class="wrap" hidden>
   <h1><span id="hi"></span> 기자님 <span class="badge" id="plan-badge"></span></h1>
@@ -531,12 +522,10 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     if (goNext()) { view('#loading'); return; }
     render(); mktPaint();
   }
-  /* [2026-12-14 사장 지시] 광고성 정보 수신 동의(선택). 가입: 전체 동의 = 필수 + 선택. 로그인 계정 카드에서 켜기·끄기. 답한 적 없으면 한 번 묻기 */
-  var MKT = null, mktAsked = false;
+  /* [2026-12-14 사장 지시] 광고성 정보 수신 동의(선택). 가입: 전체 동의 = 필수 + 선택. 로그인 계정 카드에서 켜기·끄기 */
+  var MKT = null;
   function mktPaint() {
     Array.prototype.forEach.call(document.querySelectorAll('.mkt-tog'), function (c) { c.checked = MKT === 'Y'; c.closest('.mkt-row').hidden = !TOKEN || TEST || DEMO; });
-    var pop = $('#mkt-pop'), ap = $('#acct-pop');
-    if (MKT === '' && TOKEN && !TEST && !DEMO && !mktAsked && pop.showModal && !(ap && ap.open)) { mktAsked = true; try { pop.showModal(); } catch (e) {} }
   }
   function mktSave(v, el) {
     if (el) el.disabled = true;
@@ -548,8 +537,6 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     }).catch(function () { if (el) el.disabled = false; toast(ERR.server); mktPaint(); });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.mkt-tog'), function (c) { c.addEventListener('change', function () { mktSave(this.checked ? 'Y' : 'N', this); }); });
-  $('#mkt-pop-yes').addEventListener('click', function () { $('#mkt-pop').close(); mktSave('Y'); });
-  $('#mkt-pop-no').addEventListener('click', function () { $('#mkt-pop').close(); mktSave('N'); });
   $('#s-all').addEventListener('change', function () { var on = this.checked; Array.prototype.forEach.call(document.querySelectorAll('.s-one'), function (c) { c.checked = on; }); });
   Array.prototype.forEach.call(document.querySelectorAll('.s-one'), function (c) { c.addEventListener('change', function () { $('#s-all').checked = $('#s-agree').checked && $('#s-mkt').checked; }); });
   function logout() { ls('bx:my', null); ls('bx:mywho', null); ls('bx:member', null); ls('bx:demo', null); TOKEN = ''; ME = null; WHO = null; if (TEST) { location.href = '/my.html'; return; } if (DEMO) { location.href = '?as=out'; return; } gate(); }
