@@ -149,9 +149,9 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
       <input class="fld" id="s-phone" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 (010-0000-0000)" maxlength="13">
       <input class="fld" id="s-email" type="email" autocomplete="email" placeholder="이메일" maxlength="100">
       <input class="fld" id="s-pw" type="password" autocomplete="new-password" placeholder="비밀번호 (영문·숫자 섞어 8자 이상)" maxlength="64">
-      <label class="chk all"><input type="checkbox" id="s-all"> <span>전체 동의 (선택 항목 포함)</span></label>
-      <label class="chk"><input type="checkbox" id="s-agree" class="s-one"> <span>[필수] 개인정보 수집·이용 동의 — 이름·휴대폰·이메일을 회원 확인과 결제·이용 안내에 써요. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span></label>
-      <label class="chk"><input type="checkbox" id="s-mkt" class="s-one"> <span>[선택] 광고성 정보 수신 동의 — 기자단 혜택·이벤트·새 소식을 이메일·문자·카카오톡으로 받아요. 동의하지 않아도 가입·이용할 수 있고, 내 기자실에서 언제든 끌 수 있어요.</span></label>
+      <label class="chk all"><input type="checkbox" id="s-all"> <span>전체 동의</span></label>
+      <label class="chk"><input type="checkbox" id="s-agree" class="s-one"> <span>[필수] 개인정보 수집·이용 동의 <a href="privacy.html" target="_blank" rel="noopener">보기</a></span></label>
+      <label class="chk"><input type="checkbox" id="s-mkt" class="s-one"> <span>[선택] 혜택·이벤트 소식 받기 (이메일·문자·카톡)</span></label>
       <button class="btn full" type="submit" id="s-send">이메일로 확인 번호 받기</button>
       <div id="s-step2" class="ef" hidden><input class="fld" id="s-code" inputmode="numeric" maxlength="6" placeholder="확인 번호 6자리"><button class="btn full" type="button" id="s-go">가입 완료</button></div>
     </form>
@@ -205,7 +205,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   <section class="card" aria-label="로그인 계정">
     <h2>로그인 계정</h2>
     <div class="line-item"><div><b class="ac-sso"></b><small class="ac-mail"></small></div><button class="btn line sm" type="button" data-logout>로그아웃</button></div>
-    <div class="line-item mkt-row" hidden><label class="chk" style="margin:0"><input type="checkbox" class="mkt-tog"> <span><b>혜택·이벤트 소식 받기</b> (선택)<br><small>기자단 혜택·이벤트·새 소식을 이메일·문자·카카오톡으로 받아요. 언제든 끌 수 있어요.</small></span></label></div>
+    <div class="line-item mkt-row" hidden><label class="chk" style="margin:0"><input type="checkbox" class="mkt-tog"> <span><b>혜택·이벤트 소식 받기</b> (선택)</span></label></div>
   </section>
 </main>
 
@@ -222,7 +222,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
 <dialog id="mkt-pop" aria-labelledby="mkt-pop-h">
   <div style="font-size:34px" aria-hidden="true">🎁</div>
   <h2 id="mkt-pop-h">혜택·이벤트 소식을 받아 보시겠어요?</h2>
-  <p>[선택] 광고성 정보 수신 동의<br>기자단 혜택·이벤트·새 소식을 이메일·문자·카카오톡으로 받아요. 동의하지 않아도 가입·이용할 수 있고, 내 기자실에서 언제든 끌 수 있어요.</p>
+  <p>[선택] 이메일·문자·카톡으로 보내 드려요.<br>언제든 끌 수 있어요.</p>
   <button class="btn full" type="button" id="mkt-pop-yes">동의하고 받기</button>
   <button class="btn line full" type="button" id="mkt-pop-no">받지 않을게요</button>
 </dialog>
@@ -401,7 +401,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   <section class="card" aria-labelledby="ac-h">
     <h2 id="ac-h">로그인 계정</h2>
     <div class="line-item"><div><b class="ac-sso" id="ac-sso"></b><small class="ac-mail" id="ac-mail"></small></div><button class="btn line sm" type="button" data-logout>로그아웃</button></div>
-    <div class="line-item mkt-row" hidden><label class="chk" style="margin:0"><input type="checkbox" class="mkt-tog"> <span><b>혜택·이벤트 소식 받기</b> (선택)<br><small>기자단 혜택·이벤트·새 소식을 이메일·문자·카카오톡으로 받아요. 언제든 끌 수 있어요.</small></span></label></div>
+    <div class="line-item mkt-row" hidden><label class="chk" style="margin:0"><input type="checkbox" class="mkt-tog"> <span><b>혜택·이벤트 소식 받기</b> (선택)</span></label></div>
   </section>
   <footer>브랜드경제신문 기자단 · 운영 주식회사 오픈엑스 · 문의 <a href="https://pf.kakao.com/_xkCxkNX/chat" target="_blank" rel="noopener">카카오톡 상담 채널</a> · leejm205050@benews.co.kr</footer>
 </main>
