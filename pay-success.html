@@ -22,6 +22,7 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
 <link rel="stylesheet" href="css/payflow.css"><!-- [payflow_1020] 미리 구운 Tailwind(속도). 새 클래스를 쓰면 output/tools/bake_payflow_css.py 실행 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYTK9ENDKF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DYTK9ENDKF',{page_location:location.origin+location.pathname});</script>
+<script>(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);})(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Di1Um8UxBx1DH6dSEKBYF1"});</script>
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
@@ -119,6 +120,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
       $('#stay').hidden = true; $('#auto').textContent = '';
       show('v-ok'); return;
     }
+    try { oaiq('measure', 'subscription_created', { type: 'plan_enrollment', plan_id: 'reporter_' + (p || 'year'), amount: Math.round(Number(j.amount || amount)) || 0, currency: 'KRW' }, { event_id: 'pay-' + orderId }); } catch (e) {}   // [12-14 사장] 챗GPT 광고 결제 완료 전환
     try { sessionStorage.setItem('bx:paid:' + orderId, JSON.stringify({ receipt: r, p: p, amount: j.amount || Number(amount) })); } catch (e) {}
     try { if (paymentKey) sessionStorage.setItem('bx:proof:' + r, paymentKey); } catch (e) {}
     try { localStorage.setItem('bx:pending', JSON.stringify({ r: r, p: p, at: Date.now(), proof: paymentKey || '' })); } catch (e) {}   // [2026-11-03 사장 지시] 결제한 기기가 접수번호를 기억 → 창을 닫아도 홈페이지에서 '정보 입력 이어 하기'   // [payflow_1020] 결제 증빙(결제 키): 회원 등록에서 '결제한 사람' 확인
