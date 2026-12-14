@@ -72,6 +72,8 @@ input.fld,select.fld,textarea.fld{width:100%;min-height:46px;border:2px solid va
 #acct-pop::backdrop{background:rgba(10,27,55,.55)}
 #acct-pop h2{margin:6px 0 8px;font-size:21px}#acct-pop p{margin:0 0 16px;color:var(--mute);font-size:15px;line-height:1.6}
 #acct-pop .btn{margin-top:8px}
+#mkt-pop{border:0;border-radius:18px;padding:26px 22px 20px;max-width:400px;width:calc(100% - 32px);text-align:center;color:var(--ink)}#mkt-pop::backdrop{background:rgba(10,27,55,.55)}#mkt-pop h2{margin:6px 0 8px;font-size:20px}#mkt-pop p{margin:0 0 16px;color:var(--mute);font-size:14.5px;line-height:1.6}#mkt-pop .btn{margin-top:8px}
+.chk.all{font-weight:800;font-size:14.5px;padding-bottom:8px;border-bottom:1px solid #e5e7eb}
 .gate{max-width:440px;margin:40px auto;text-align:center}
 .gate .card{padding:26px 22px}
 .sso{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:12px;border:0;font-weight:800;font-size:16px;margin-top:10px}
@@ -147,7 +149,9 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
       <input class="fld" id="s-phone" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 (010-0000-0000)" maxlength="13">
       <input class="fld" id="s-email" type="email" autocomplete="email" placeholder="이메일" maxlength="100">
       <input class="fld" id="s-pw" type="password" autocomplete="new-password" placeholder="비밀번호 (영문·숫자 섞어 8자 이상)" maxlength="64">
-      <label class="chk"><input type="checkbox" id="s-agree"> <span>[필수] 개인정보 수집·이용 동의 — 이름·휴대폰·이메일을 회원 확인과 결제·이용 안내에 써요. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span></label>
+      <label class="chk all"><input type="checkbox" id="s-all"> <span>전체 동의 (선택 항목 포함)</span></label>
+      <label class="chk"><input type="checkbox" id="s-agree" class="s-one"> <span>[필수] 개인정보 수집·이용 동의 — 이름·휴대폰·이메일을 회원 확인과 결제·이용 안내에 써요. <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></span></label>
+      <label class="chk"><input type="checkbox" id="s-mkt" class="s-one"> <span>[선택] 광고성 정보 수신 동의 — 기자단 혜택·이벤트·새 소식을 이메일·문자·카카오톡으로 받아요. 동의하지 않아도 가입·이용할 수 있고, 내 기자실에서 언제든 끌 수 있어요.</span></label>
       <button class="btn full" type="submit" id="s-send">이메일로 확인 번호 받기</button>
       <div id="s-step2" class="ef" hidden><input class="fld" id="s-code" inputmode="numeric" maxlength="6" placeholder="확인 번호 6자리"><button class="btn full" type="button" id="s-go">가입 완료</button></div>
     </form>
@@ -201,6 +205,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   <section class="card" aria-label="로그인 계정">
     <h2>로그인 계정</h2>
     <div class="line-item"><div><b class="ac-sso"></b><small class="ac-mail"></small></div><button class="btn line sm" type="button" data-logout>로그아웃</button></div>
+    <div class="line-item mkt-row" hidden><label class="chk" style="margin:0"><input type="checkbox" class="mkt-tog"> <span><b>혜택·이벤트 소식 받기</b> (선택)<br><small>기자단 혜택·이벤트·새 소식을 이메일·문자·카카오톡으로 받아요. 언제든 끌 수 있어요.</small></span></label></div>
   </section>
 </main>
 
@@ -212,6 +217,14 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   <p><b>기자 계정 만들기</b>를 진행해 주세요.<br>1분이면 끝나고, 만들면 바로 기사를 쓸 수 있어요.</p>
   <button class="btn full" type="button" id="acct-pop-go">지금 기자 계정 만들기</button>
   <button class="btn line full" type="button" id="acct-pop-later">나중에 할게요</button>
+</dialog>
+<!-- [2026-12-14 사장 지시] 광고성 정보 수신 동의(선택): 아직 답하지 않은 회원에게 한 번만 -->
+<dialog id="mkt-pop" aria-labelledby="mkt-pop-h">
+  <div style="font-size:34px" aria-hidden="true">🎁</div>
+  <h2 id="mkt-pop-h">혜택·이벤트 소식을 받아 보시겠어요?</h2>
+  <p>[선택] 광고성 정보 수신 동의<br>기자단 혜택·이벤트·새 소식을 이메일·문자·카카오톡으로 받아요. 동의하지 않아도 가입·이용할 수 있고, 내 기자실에서 언제든 끌 수 있어요.</p>
+  <button class="btn full" type="button" id="mkt-pop-yes">동의하고 받기</button>
+  <button class="btn line full" type="button" id="mkt-pop-no">받지 않을게요</button>
 </dialog>
 <main id="app" class="wrap" hidden>
   <h1><span id="hi"></span> 기자님 <span class="badge" id="plan-badge"></span></h1>
@@ -388,6 +401,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   <section class="card" aria-labelledby="ac-h">
     <h2 id="ac-h">로그인 계정</h2>
     <div class="line-item"><div><b class="ac-sso" id="ac-sso"></b><small class="ac-mail" id="ac-mail"></small></div><button class="btn line sm" type="button" data-logout>로그아웃</button></div>
+    <div class="line-item mkt-row" hidden><label class="chk" style="margin:0"><input type="checkbox" class="mkt-tog"> <span><b>혜택·이벤트 소식 받기</b> (선택)<br><small>기자단 혜택·이벤트·새 소식을 이메일·문자·카카오톡으로 받아요. 언제든 끌 수 있어요.</small></span></label></div>
   </section>
   <footer>브랜드경제신문 기자단 · 운영 주식회사 오픈엑스 · 문의 <a href="https://pf.kakao.com/_xkCxkNX/chat" target="_blank" rel="noopener">카카오톡 상담 채널</a> · leejm205050@benews.co.kr</footer>
 </main>
@@ -513,9 +527,31 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     if (j.token) { if (!TOKEN) keepPref(); TOKEN = j.token; ls('bx:my', TOKEN); }
     if (j.who) { WHO = j.who; ls('bx:mywho', JSON.stringify(WHO)); }
     ME = j.me || null;
+    if (j.mkt !== undefined) MKT = j.mkt || '';
     if (goNext()) { view('#loading'); return; }
-    render();
+    render(); mktPaint();
   }
+  /* [2026-12-14 사장 지시] 광고성 정보 수신 동의(선택). 가입: 전체 동의 = 필수 + 선택. 로그인 계정 카드에서 켜기·끄기. 답한 적 없으면 한 번 묻기 */
+  var MKT = null, mktAsked = false;
+  function mktPaint() {
+    Array.prototype.forEach.call(document.querySelectorAll('.mkt-tog'), function (c) { c.checked = MKT === 'Y'; c.closest('.mkt-row').hidden = !TOKEN || TEST || DEMO; });
+    var pop = $('#mkt-pop'), ap = $('#acct-pop');
+    if (MKT === '' && TOKEN && !TEST && !DEMO && !mktAsked && pop.showModal && !(ap && ap.open)) { mktAsked = true; try { pop.showModal(); } catch (e) {} }
+  }
+  function mktSave(v, el) {
+    if (el) el.disabled = true;
+    api({ action: 'my_mkt', token: TOKEN, v: v }).then(function (j) {
+      if (el) el.disabled = false;
+      if (!j.ok) { toast(errMsg(j)); mktPaint(); return; }
+      var was = MKT; MKT = j.mkt; mktPaint();
+      if (MKT !== was) toast(MKT === 'Y' ? '혜택·이벤트 소식을 받기로 했어요.' : '혜택·이벤트 소식을 받지 않기로 했어요.');
+    }).catch(function () { if (el) el.disabled = false; toast(ERR.server); mktPaint(); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.mkt-tog'), function (c) { c.addEventListener('change', function () { mktSave(this.checked ? 'Y' : 'N', this); }); });
+  $('#mkt-pop-yes').addEventListener('click', function () { $('#mkt-pop').close(); mktSave('Y'); });
+  $('#mkt-pop-no').addEventListener('click', function () { $('#mkt-pop').close(); mktSave('N'); });
+  $('#s-all').addEventListener('change', function () { var on = this.checked; Array.prototype.forEach.call(document.querySelectorAll('.s-one'), function (c) { c.checked = on; }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.s-one'), function (c) { c.addEventListener('change', function () { $('#s-all').checked = $('#s-agree').checked && $('#s-mkt').checked; }); });
   function logout() { ls('bx:my', null); ls('bx:mywho', null); ls('bx:member', null); ls('bx:demo', null); TOKEN = ''; ME = null; WHO = null; if (TEST) { location.href = '/my.html'; return; } if (DEMO) { location.href = '?as=out'; return; } gate(); }
   Array.prototype.forEach.call(document.querySelectorAll('[data-logout]'), function (b) { b.addEventListener('click', logout); });
 
@@ -584,7 +620,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     }); });
   $('#f-signup').addEventListener('submit', function (e) { e.preventDefault();
     if (!$('#s-agree').checked) { $('#gate-err').textContent = ERR.agree; return; }
-    emCall({ action: 'my_signup_send', name: $('#s-name').value, phone: $('#s-phone').value, email: $('#s-email').value, pw: $('#s-pw').value, agree: 'Y' }, $('#s-send'), function (j) {
+    emCall({ action: 'my_signup_send', name: $('#s-name').value, phone: $('#s-phone').value, email: $('#s-email').value, pw: $('#s-pw').value, agree: 'Y', mkt: $('#s-mkt').checked ? 'Y' : 'N' }, $('#s-send'), function (j) {
       $('#s-step2').hidden = false; sentBtn($('#s-send')); $('#em-msg').textContent = '✓ ' + j.to + ' 으로 확인 번호를 보냈어요. 메일함에서 6자리 번호를 확인해 아래에 넣어 주세요(10분 안에). 메일이 안 보이면 스팸함도 봐 주세요.'; $('#s-code').focus(); }); });
   $('#s-go').addEventListener('click', function () { emCall({ action: 'my_signup', email: $('#s-email').value, code: $('#s-code').value.replace(/\D/g, '') }, this, function (j) { done(j); toast('가입했어요. 환영해요!'); }); });
   $('#f-reset').addEventListener('submit', function (e) { e.preventDefault(); var b = this.querySelector('[type=submit]');
