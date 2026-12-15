@@ -1,5 +1,5 @@
 /* 방문 기록 공용 스크립트 (2026-11-03 사장 지시 '배포 전 추가 수정' 1·3·5번)
-   <script src="js/bxvis.js" defer data-page="main|openmedia|pay|register|kit|read"></script>
+   <script src="js/bxvis.js" defer data-page="main|openmedia|pay|register|kit|my|read"></script>
    - 방문자ID: 무작위 값, 쿠키 bxv + localStorage bx:vid (400일). 24시간 고유 방문자를 세는 데만 쓴다. 이름·연락처 같은 정보는 보내지 않는다.
    - 지문: 브라우저 정보·화면 크기·언어·시간대를 섞은 짧은 해시. 방문자ID가 지워진 경우에만 서버가 24시간 중복 판단에 쓴다. IP는 쓰지 않는다.
    - 머문 시간: 화면에 실제로 보인 시간만(다른 탭·화면 꺼짐 제외). 15초마다 보내고, 떠날 때 마지막으로 보낸다.
@@ -10,7 +10,7 @@
   var EP = (typeof SHEET_ENDPOINT === 'string' && SHEET_ENDPOINT) ||
     'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0NvfCQr4Vyr9bLXWjq4KYFwclAmy2buZFajcD9AKsBcbd5BD0SCu9zA/exec';
   var me = document.currentScript, page = (me && me.getAttribute('data-page')) || 'main';
-  var PC = { main: 'm', openmedia: 'o', pay: 'p', register: 'r', kit: 'k', read: 'a' }[page] || 'm';
+  var PC = { main: 'm', openmedia: 'o', pay: 'p', register: 'r', kit: 'k', read: 'a', my: 'y' }[page] || 'm';
   var noop = { sec: function () {}, pay: function () {} };
   window.BXVIS = noop;
   if (!window.URLSearchParams) return;
