@@ -52,10 +52,10 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
         <dt class="text-mute">접수번호</dt><dd class="font-bold tracking-wide" id="o-rc"></dd>
       </dl>
       <div id="next-box" class="mt-5 rounded-xl bg-rep-soft p-4">
-        <p class="text-[16px] font-extrabold">다음: 회원 등록 1단계 (필수)</p>
-        <p class="mt-1 text-[14px]">이름·휴대폰·이메일·희망 아이디를 한 번에 적으면 아이디 발급이 진행됩니다. 1분이면 끝납니다.</p>
+        <p class="text-[16px] font-extrabold">다음: 내 기자실에서 기자 계정 만들기</p>
+        <p class="mt-1 text-[14px]">1분이면 끝나고, 몇 분 안에 아이디가 나와요. 가명은 이때만 정할 수 있어요.</p>
       </div>
-      <a id="go-reg" href="register.html" class="mt-4 flex items-center justify-center w-full min-h-[56px] rounded-xl bg-rep hover:bg-rep-dark text-white text-[18px] font-extrabold"><span class="go-t">회원 등록 시작하기</span></a>
+      <a id="go-reg" href="register.html" class="mt-4 flex items-center justify-center w-full min-h-[56px] rounded-xl bg-rep hover:bg-rep-dark text-white text-[18px] font-extrabold"><span class="go-t">내 기자실로 가기</span></a>
       <p class="mt-2 text-[14px] text-mute" id="auto" aria-live="polite"></p>
       <button type="button" id="stay" class="inline-flex items-center min-h-[44px] text-[14px] underline text-mute">자동 이동 멈추기</button>
     </div>
@@ -89,7 +89,7 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
 const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0NvfCQr4Vyr9bLXWjq4KYFwclAmy2buZFajcD9AKsBcbd5BD0SCu9zA/exec';
 (function () {
   var PHONE = '카카오톡 상담 채널', KAKAO = 'https://pf.kakao.com/_xkCxkNX/chat';   // [2026-11-23] 사장 번호 대신
-  var PLAN = { month: { amount: 55000, label: '기자단 멤버십 · 월간' }, year: { amount: 550000, label: '기자단 멤버십 · 1년 일시불' } };
+  var PLAN = { month: { amount: 55000, label: '기자단 Pro · 월' }, year: { amount: 550000, label: '기자단 Max · 1년' } };
   var $ = function (s) { return document.querySelector(s); };
   var won = function (n) { return Number(n).toLocaleString('ko-KR') + '원'; };
   var qs = new URLSearchParams(location.search);
@@ -109,7 +109,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
     var p = j.p || guessP, r = j.receipt || rc;
     if (j.renew) {   // 1년 재결제: 회원 등록으로 보내지 않는다
       try { sessionStorage.setItem('bx:paid:' + orderId, JSON.stringify(j)); } catch (e) {}
-      $('#o-name').textContent = '기자단 멤버십 · 1년 (재결제)';
+      $('#o-name').textContent = '기자단 Max · 1년 (재결제)';
       $('#o-amt').textContent = won(j.amount || amount) + ' (VAT 포함)';
       $('#o-rc').textContent = r;
       $('#next-box').innerHTML = '';
@@ -133,12 +133,12 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
     var n = 3;
     function tick() {
       if (n <= 0) { location.replace(url); return; }
-      $('#auto').textContent = n + (MYGO ? '초 뒤 내 기자실로 자동 이동합니다.' : '초 뒤 회원 등록 화면으로 자동 이동합니다.');
+      $('#auto').textContent = n + '초 뒤 내 기자실로 자동 이동합니다.';
       n--; timer = setTimeout(tick, 1000);
     }
     tick();
   }
-  $('#stay').addEventListener('click', function () { clearTimeout(timer); $('#auto').textContent = '자동 이동을 멈췄습니다. 위 버튼을 눌러 회원 등록을 진행해 주세요.'; this.hidden = true; });
+  $('#stay').addEventListener('click', function () { clearTimeout(timer); $('#auto').textContent = '자동 이동을 멈췄어요. 위 버튼을 눌러 기자 계정을 만들어 주세요.'; this.hidden = true; });
 
   function ng(title, msg, code, p, retry) {
     $('#ng-title').textContent = title;
@@ -175,8 +175,8 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
         switch (j.error) {
           case 'paid':
             $('#ng-main').href = regUrl(j.receipt || rc, p);
-            ng('이미 결제가 완료된 신청입니다', '이 접수번호는 이미 결제가 완료되어 이번 결제는 승인하지 않았습니다(이번 결제는 청구되지 않습니다). 회원 등록을 진행해 주세요.', '', p, false);
-            $('#ng-main').href = regUrl(j.receipt || rc, p); $('#ng-main').textContent = '회원 등록하기';
+            ng('이미 결제가 완료된 신청입니다', '이 접수번호는 이미 결제가 완료되어 이번 결제는 승인하지 않았습니다(이번 결제는 청구되지 않습니다). 내 기자실에서 확인해 주세요.', '', p, false);
+            $('#ng-main').href = regUrl(j.receipt || rc, p); $('#ng-main').textContent = '내 기자실로 가기';
             return;
           case 'amount':
             ng('결제 금액이 상품 금액과 다릅니다', '신청하신 상품의 금액과 달라 결제를 승인하지 않았습니다. 승인되지 않은 결제는 완료되지 않습니다. 신청 화면에서 상품을 확인한 뒤 다시 결제해 주세요.', 'AMOUNT_MISMATCH', '', false);
@@ -186,7 +186,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
             ng('결제가 승인되지 않았습니다', (j.message || '결제 승인 중 문제가 생겼습니다.') + ' 승인되지 않은 결제는 완료되지 않습니다.', j.code || '', p, false);
             return;
           case 'billing_only':
-            ng('월간 상품은 카드 자동결제로 결제합니다', '이번 결제는 승인하지 않았습니다(청구되지 않습니다). 카드 등록 화면에서 다시 진행해 주세요.', 'BILLING_ONLY', 'month', false);
+            ng('Standard·Pro는 카드 자동결제로 결제합니다', '이번 결제는 승인하지 않았습니다(청구되지 않습니다). 카드 등록 화면에서 다시 진행해 주세요.', 'BILLING_ONLY', 'month', false);
             $('#ng-main').href = 'pay.html?r=' + encodeURIComponent(j.receipt || rc) + '&p=month'; $('#ng-main').textContent = '카드 등록 화면으로';
             return;
           case 'renew_wait':
@@ -214,6 +214,5 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
   run();
 })();
 </script>
-<script>try{if(localStorage.getItem('bx:my')){document.querySelectorAll('.go-t').forEach(function(e){e.textContent='내 기자실로 가기';});var h=document.querySelectorAll('#v-ok .text-\\[16px\\].font-extrabold, .rounded-xl.bg-rep-soft p');h.forEach(function(p,i){if(/회원 등록 1단계/.test(p.textContent))p.textContent='다음: 내 기자실에서 기자 계정 만들기';else if(/이름·휴대폰·이메일·희망 아이디/.test(p.textContent))p.textContent='희망 아이디·생년월일만 적으면 아이디가 만들어지고, 아이디·비밀번호는 내 기자실에서 바로 확인해요.';});}}catch(e){}</script>
 </body>
 </html>

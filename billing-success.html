@@ -48,18 +48,18 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
       <p class="inline-flex items-center gap-2 rounded-full bg-rep-soft text-rep text-[14px] font-extrabold px-3 py-1">카드 등록 · 첫 결제 완료</p>
       <h1 class="mt-3 text-[26px] md:text-[32px] font-extrabold leading-tight">결제가 완료되었습니다</h1>
       <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]">
-        <dt class="text-mute">상품</dt><dd class="font-bold">기자단 멤버십 · 월간</dd>
-        <dt class="text-mute">결제 금액</dt><dd class="font-bold">55,000원 (VAT 포함)</dd>
+        <dt class="text-mute">상품</dt><dd class="font-bold" id="o-name">기자단 Pro · 월</dd>
+        <dt class="text-mute">결제 금액</dt><dd class="font-bold" id="o-amt">55,000원 (VAT 포함)</dd>
         <dt class="text-mute">등록 카드</dt><dd class="font-bold" id="o-card"></dd>
         <dt class="text-mute">다음 결제일</dt><dd class="font-bold" id="o-next"></dd>
         <dt class="text-mute">접수번호</dt><dd class="font-bold tracking-wide" id="o-rc"></dd>
       </dl>
       <p class="mt-3 text-[13px] text-mute">매월 같은 날 자동 결제됩니다. 해지는 언제든 내 기자실 또는 <a href="https://pf.kakao.com/_xkCxkNX/chat" target="_blank" rel="noopener">카카오톡 상담 채널</a>로 알려 주세요.</p>
       <div class="mt-5 rounded-xl bg-rep-soft p-4">
-        <p class="text-[16px] font-extrabold">다음: 회원 등록 1단계 (필수)</p>
-        <p class="mt-1 text-[14px]">이름·휴대폰·이메일·희망 아이디를 한 번에 적으면 아이디 발급이 진행됩니다. 1분이면 끝납니다.</p>
+        <p class="text-[16px] font-extrabold">다음: 내 기자실에서 기자 계정 만들기</p>
+        <p class="mt-1 text-[14px]">1분이면 끝나고, 몇 분 안에 아이디가 나와요. 가명은 이때만 정할 수 있어요.</p>
       </div>
-      <a id="go-reg" href="register.html" class="mt-4 flex items-center justify-center w-full min-h-[56px] rounded-xl bg-rep hover:bg-rep-dark text-white text-[18px] font-extrabold"><span class="go-t">회원 등록 시작하기</span></a>
+      <a id="go-reg" href="register.html" class="mt-4 flex items-center justify-center w-full min-h-[56px] rounded-xl bg-rep hover:bg-rep-dark text-white text-[18px] font-extrabold"><span class="go-t">내 기자실로 가기</span></a>
       <p class="mt-2 text-[14px] text-mute" id="auto" aria-live="polite"></p>
       <button type="button" id="stay" class="inline-flex items-center min-h-[44px] text-[14px] underline text-mute">자동 이동 멈추기</button>
     </div>
@@ -160,16 +160,20 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
   function regUrl0() { return 'register.html?r=' + encodeURIComponent(rc) + '&p=month'; }
   function show(id) { ['v-wait', 'v-ok', 'v-om', 'v-ng'].forEach(function (x) { $('#' + x).hidden = x !== id; }); try { $('#' + id).focus({ preventScroll: true }); } catch (e) {} }
 
-  var timer = null;
+  var timer = null, lastP = ''; try { lastP = (JSON.parse(sessionStorage.getItem('bx:lastpay') || '{}') || {}).p || ''; } catch (e) {}
+  if (lastP === 'standard') again = again.replace('p=month', 'p=standard');
   function ok(j) {
-    try { sessionStorage.removeItem('bx:bill'); sessionStorage.setItem('bx:billdone:' + rc, JSON.stringify({ card: j.card || '', next: j.next || '' })); } catch (e) {}
+    var seen = ''; try { seen = sessionStorage.getItem('bx:billdone:' + rc); } catch (e) {}   // 새로고침이면 광고 전환을 다시 보내지 않는다
+    try { sessionStorage.setItem('bx:bill', JSON.stringify({ ck: ck, ak: '' })); sessionStorage.setItem('bx:billdone:' + rc, JSON.stringify({ card: j.card || '', next: j.next || '', p: j.p || '', amount: j.amount || 0 })); } catch (e) {}
     try { if (ck) sessionStorage.setItem('bx:proof:' + rc, ck); } catch (e) {}   // [payflow_1020] 결제 증빙(고객키): 결제한 이 탭만 안다
     if (isOM) {   // [fix1019b] 오픈미디어: 회원 등록으로 보내지 않는다
       $('#m-card').textContent = j.card || '등록하신 카드'; $('#m-next').textContent = j.next || '신문사 제작 완료 1개월 후 (제작 완료 시 안내)'; $('#m-rc').textContent = rc;
       show('v-om'); omContact(); return;
     }
-    try { if (!demo) oaiq('measure', 'subscription_created', { type: 'plan_enrollment', plan_id: 'reporter_month', amount: 55000, currency: 'KRW' }, { event_id: 'bill-' + rc }); } catch (e) {}   // [12-14 사장] 챗GPT 광고 결제 완료 전환
-    try { localStorage.setItem('bx:pending', JSON.stringify({ r: rc, p: 'month', at: Date.now(), proof: ck || '' })); } catch (e) {}   // [2026-11-03 사장 지시] 결제한 기기가 접수번호를 기억 → 창을 닫아도 홈페이지에서 '정보 입력 이어 하기'
+    var std = (j.p || lastP) === 'standard', amt = Number(j.amount) || (std ? 22000 : 55000);   // [2026-12-16] Standard 도 Pro 55,000원으로 보이던 것
+    $('#o-name').textContent = std ? '기자단 Standard · 월' : '기자단 Pro · 월'; $('#o-amt').textContent = amt.toLocaleString('ko-KR') + '원 (VAT 포함)';
+    try { if (!demo && !seen) oaiq('measure', 'subscription_created', { type: 'plan_enrollment', plan_id: std ? 'reporter_standard' : 'reporter_month', amount: amt, currency: 'KRW' }, { event_id: 'bill-' + rc }); } catch (e) {}   // [12-14 사장] 챗GPT 광고 결제 완료 전환
+    try { localStorage.setItem('bx:pending', JSON.stringify({ r: rc, p: std ? 'standard' : 'month', at: Date.now(), proof: ck || '' })); } catch (e) {}   // [2026-11-03 사장 지시] 결제한 기기가 접수번호를 기억 → 창을 닫아도 홈페이지에서 '정보 입력 이어 하기'
     $('#o-card').textContent = j.card || '등록하신 카드';
     $('#o-next').textContent = j.next || '';
     $('#o-rc').textContent = rc;
@@ -178,7 +182,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
     var n = 3;
     (function tick() {
       if (n <= 0) { location.replace(regUrl()); return; }
-      $('#auto').textContent = n + (MYGO ? '초 뒤 내 기자실로 자동 이동합니다.' : '초 뒤 회원 등록 화면으로 자동 이동합니다.');
+      $('#auto').textContent = n + '초 뒤 내 기자실로 자동 이동합니다.';
       n--; timer = setTimeout(tick, 1000);
     })();
   }
@@ -225,7 +229,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
         .catch(function () { btn.disabled = false; btn.textContent = label; err.textContent = '응답을 받지 못했습니다. 다시 보내거나 ' + PHONE + '로 접수번호 ' + rc + '를 알려 주세요.'; });
     });
   }
-  $('#stay').addEventListener('click', function () { clearTimeout(timer); $('#auto').textContent = '자동 이동을 멈췄습니다. 위 버튼을 눌러 회원 등록을 진행해 주세요.'; this.hidden = true; });
+  $('#stay').addEventListener('click', function () { clearTimeout(timer); $('#auto').textContent = '자동 이동을 멈췄어요. 위 버튼을 눌러 기자 계정을 만들어 주세요.'; this.hidden = true; });
 
   var retryMode = 'issue';
   function ng(title, msg, code, opt) {
@@ -272,7 +276,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
       case 'notfound': case 'param':
         ng('신청 정보를 찾지 못했습니다', '카드 등록 정보가 신청과 맞지 않아 결제하지 않았습니다. 처음부터 다시 진행해 주세요.', 'NOT_FOUND', { href: HOME, label: '신청 화면으로 가기' }); return;
       case 'plan':
-        ng('월간 상품이 아닙니다', '이 신청은 1년 상품이라 카드 자동결제를 하지 않았습니다. 1년 결제 화면으로 이동해 주세요.', 'PLAN', { href: 'pay.html?r=' + encodeURIComponent(rc) + '&p=year', label: '1년 결제 화면으로' }); return;
+        ng('Standard·Pro 신청이 아닙니다', '이 신청은 Max(1년)라서 카드 자동결제를 하지 않았습니다. Max 결제 화면으로 이동해 주세요.', 'PLAN', { href: 'pay.html?r=' + encodeURIComponent(rc) + '&p=year', label: 'Max 결제 화면으로' }); return;
       default:
         ng('결제 확인이 끝나지 않았습니다', '잠시 뒤 다시 시도해 주세요. 다시 눌러도 두 번 결제되지 않습니다.', String(j.error || ''), { retry: 'retry', retryLabel: '결제 확인 다시 시도' });
     }
@@ -299,6 +303,5 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
   run('issue');
 })();
 </script>
-<script>try{if(localStorage.getItem('bx:my')){document.querySelectorAll('.go-t').forEach(function(e){e.textContent='내 기자실로 가기';});var h=document.querySelectorAll('#v-ok .text-\\[16px\\].font-extrabold, .rounded-xl.bg-rep-soft p');h.forEach(function(p,i){if(/회원 등록 1단계/.test(p.textContent))p.textContent='다음: 내 기자실에서 기자 계정 만들기';else if(/이름·휴대폰·이메일·희망 아이디/.test(p.textContent))p.textContent='희망 아이디·생년월일만 적으면 아이디가 만들어지고, 아이디·비밀번호는 내 기자실에서 바로 확인해요.';});}}catch(e){}</script>
 </body>
 </html>
