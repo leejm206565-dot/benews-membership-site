@@ -133,6 +133,8 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
 <main id="gate" class="wrap gate" hidden>
   <div class="card">
     <h1 style="margin-top:0">간편 로그인</h1>
+    <!-- [2026-12-17 사장 지시] 로그인은 실명, 가명은 결제 후 기자 계정 만들 때 -->
+    <p class="sub" id="gate-nm" style="margin-bottom:14px">로그인은 <b>실명</b>으로 해 주세요.<br><b>가명</b>을 쓰고 싶으면 결제 후 기자 계정을 만들 때 가명과 기사용 이메일을 적으면 돼요.</p>
     <label class="chk auto"><input type="checkbox" id="auto-login" checked> <span>자동 로그인 <small class="sub" style="font-weight:500">(공용 컴퓨터에서는 꺼 주세요)</small></span></label>
     <button class="sso k" type="button" id="kakao-btn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.71 6.79-.15.53-.97 3.4-1 3.62 0 0-.02.17.09.24.11.06.24.01.24.01.32-.04 3.7-2.43 4.28-2.84.55.08 1.11.12 1.68.12 5.52 0 10-3.58 10-8S17.52 3 12 3z" opacity=".85"/></svg><span>카카오로 시작하기</span></button>
     <button class="sso n" type="button" id="naver-btn"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M10.85 8.56 4.97 0H0v16h5.15V7.44L11.03 16H16V0h-5.15z"/></svg><span>네이버 로그인</span></button>
@@ -146,7 +148,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
       <button class="lnk" type="button" data-tab="reset">비밀번호를 잊으셨나요?</button>
     </form>
     <form id="f-signup" class="ef" novalidate hidden>
-      <input class="fld" id="s-name" autocomplete="name" placeholder="이름" maxlength="30">
+      <input class="fld" id="s-name" autocomplete="name" placeholder="이름 (실명)" maxlength="30">
       <input class="fld" id="s-phone" inputmode="numeric" autocomplete="tel" placeholder="휴대폰 (010-0000-0000)" maxlength="13">
       <input class="fld" id="s-email" type="email" autocomplete="email" placeholder="이메일" maxlength="100">
       <input class="fld" id="s-pw" type="password" autocomplete="new-password" placeholder="비밀번호 (영문·숫자 섞어 8자 이상)" maxlength="64">
@@ -215,7 +217,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
 <dialog id="acct-pop" aria-labelledby="acct-pop-h">
   <div style="font-size:34px" aria-hidden="true">🪪</div>
   <h2 id="acct-pop-h">결제가 완료됐어요!</h2>
-  <p><b>기자 계정 만들기</b>를 진행해 주세요.<br>1분이면 끝나고, 만들면 바로 기사를 쓸 수 있어요.</p>
+  <p><b>기자 계정 만들기</b>를 진행해 주세요.<br>1분이면 끝나고, 만들면 바로 기사를 쓸 수 있어요. <b>가명</b>도 이때 정해요.</p>
   <button class="btn full" type="button" id="acct-pop-go">지금 기자 계정 만들기</button>
   <button class="btn line full" type="button" id="acct-pop-later">나중에 할게요</button>
 </dialog>
@@ -235,9 +237,10 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
       <div class="fl"><label for="a-pen">기자 이름 <small class="sub">(기사에 나가는 이름)</small></label>
         <div class="penrow"><input class="fld" id="a-pen" maxlength="12" autocomplete="off" readonly aria-describedby="a-pen-h"><button class="btn line sm" type="button" id="a-pen-b">가명 사용하기</button></div>
         <p class="pen-h" id="a-pen-h"></p></div>
-      <label class="fl" id="a-penmail-w" hidden>기사에 나갈 이메일 <small class="sub">(기사 아래 기자 이름 옆에 나와요)</small><input class="fld" id="a-penmail" type="email" autocomplete="off" maxlength="100"></label>
+      <label class="fl" id="a-penmail-w" hidden>기사에 나갈 이메일 <small class="sub">(기사 아래 기자 이름 옆에 나와요)</small><input class="fld" id="a-penmail" type="email" autocomplete="off" maxlength="100" aria-describedby="a-penmail-h"></label>
+      <p class="pen-h" id="a-penmail-h" hidden>기사에는 여기 적은 이메일만 나와요. <b>본명이 없고, 브랜드경제신문에 가입한 적 없는 이메일</b>을 적어 주세요. 없으면 <a href="https://nid.naver.com/user2/join/begin" target="_blank" rel="noopener">네이버</a>나 <a href="https://accounts.google.com/signup" target="_blank" rel="noopener">구글</a>에서 무료로 새로 만들면 돼요.</p>
       <label class="fl" id="a-phone-w" hidden>휴대폰<input class="fld" id="a-phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"></label>
-      <label class="fl" id="a-email-w" hidden>이메일<input class="fld" id="a-email" type="email" autocomplete="email" maxlength="100"></label>
+      <label class="fl" id="a-email-w" hidden>이메일 <small class="sub">(연락받을 주소 · 실명으로 쓰면 기사에도 나와요)</small><input class="fld" id="a-email" type="email" autocomplete="email" maxlength="100"></label>
       <div class="g2"><label class="fl">희망 아이디 (1순위)<input class="fld" id="a-id1" autocapitalize="none" spellcheck="false" maxlength="12" placeholder="영문 소문자·숫자 4~12자"></label>
         <label class="fl">희망 아이디 (2순위)<input class="fld" id="a-id2" autocapitalize="none" spellcheck="false" maxlength="12"></label></div>
       <div class="g2"><label class="fl">생년월일<input class="fld" id="a-birth" inputmode="numeric" maxlength="10" placeholder="예: 19900101"></label>
@@ -331,7 +334,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
       <p class="sub">명함에 인쇄할 정보를 적어 주세요. 적은 그대로 인쇄되고, 보통 1~2주 안에 등록하신 주소로 보내 드려요.</p>
       <div id="n-nm-w" hidden><div class="fl">명함에 넣을 이름</div>
         <div class="seg nmseg" role="radiogroup" aria-label="명함에 넣을 이름"><label><input type="radio" name="n-nm" value="real"> <span>실명<b></b></span></label><label><input type="radio" name="n-nm" value="pen"> <span>가명<b></b></span></label></div>
-        <p class="pen-h">고른 이름이 명함에 인쇄돼요.</p></div>
+        <p class="pen-h">고른 이름이 명함에 인쇄돼요. 가명을 고르면 아래 이메일도 본명이 없는 것으로 바꿔 주세요.</p></div>
       <label class="fl" id="n-name-w">이름<input class="fld" id="n-name" autocomplete="name" maxlength="20"></label>
       <label class="fl">휴대폰 번호<input class="fld" id="n-phone" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></label>
       <label class="fl">이메일<input class="fld" id="n-email" type="email" autocomplete="email" maxlength="60"></label>
@@ -396,7 +399,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     </div>
     <div class="sub-blk" id="cx-card">
     <h3 class="h3" id="cx-h">구독 해지</h3>
-    <p class="sub">다음 결제일 3영업일 전(토·일·공휴일 제외)까지 신청하면 다음 결제부터 청구되지 않아요.</p>
+    <p class="sub">다음 결제일 3영업일 전(토·일·공휴일 제외)까지 신청하면 다음 결제부터 청구되지 않아요. 해지를 신청한 뒤에 결제된 금액은 전액 환불해 드려요.</p>
     <div class="row"><button class="btn red sm" type="button" id="cx-btn">해지 신청</button></div>
     <div class="panel" id="cx-panel" hidden>
       <label style="font-weight:700;font-size:14px">해지하시는 이유<select class="fld" id="cx-reason" style="margin-top:4px">
@@ -761,7 +764,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
     var b = this; b.disabled = true;
     api({ action: 'my_cancel', reason: rs, detail: $('#cx-detail').value }).then(function (j) { b.disabled = false;
       if (!j.ok) { $('#cx-err').textContent = errMsg(j); return; }
-      $('#cx-panel').innerHTML = '<p style="margin:0;font-weight:700">해지 신청을 받았어요 (' + j.receipt + ').</p><p class="note">담당자가 확인한 뒤 카카오톡으로 알려 드려요. 다음 결제일 3영업일 전까지 신청하셨다면 다음 결제부터 청구되지 않아요.</p>';
+      $('#cx-panel').innerHTML = '<p style="margin:0;font-weight:700">해지 신청을 받았어요 (' + j.receipt + ').</p><p class="note">담당자가 확인한 뒤 카카오톡으로 알려 드려요. 다음 결제일 3영업일 전까지 신청하셨다면 다음 결제부터 청구되지 않아요. 그보다 늦어서 결제되면 그 금액은 전액 환불해 드려요.</p>';
     }).catch(function () { b.disabled = false; $('#cx-err').textContent = ERR.server; });
   });
 
@@ -824,8 +827,8 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   function penUi() {
     var p = $('#a-pen'), b = $('#a-pen-b');
     p.readOnly = !penOn; p.placeholder = penOn ? '예: 글쓰는하루, 행복빵집' : '실명과 같아요'; if (!penOn) p.value = $('#a-name').value.trim();
-    b.textContent = penOn ? '실명 사용하기' : '가명 사용하기'; $('#a-penmail-w').hidden = !penOn;
-    $('#a-pen-h').textContent = penOn ? '원하는 이름이나 가게·회사 이름을 띄어쓰기 없이 2~12자로 적어 주세요. 계정을 만든 뒤에는 바꿀 수 없어요. 이메일과 아이디도 기사에서 보이니, 실명이 들어가지 않게 정해 주세요.' : '지금은 실명으로 나가요. 다른 이름을 쓰고 싶으면 ‘가명 사용하기’를 눌러 주세요. 가명은 지금만 정할 수 있고, 가입한 뒤에는 가명으로 바꿀 수 없어요.';
+    b.textContent = penOn ? '실명 사용하기' : '가명 사용하기'; $('#a-penmail-w').hidden = $('#a-penmail-h').hidden = !penOn;
+    $('#a-pen-h').textContent = penOn ? '원하는 이름이나 가게·회사 이름을 띄어쓰기 없이 2~12자로 적어 주세요. 계정을 만든 뒤에는 바꿀 수 없어요. 아이디도 기사에서 보이니 본명을 넣지 마세요.' : '지금은 기사에 실명과 이메일(' + (((ME && ME.acct) || {}).email || '아래에 적는 주소') + ')이 나와요. 감추고 싶으면 ‘가명 사용하기’를 눌러 주세요. 가명은 지금만 정할 수 있고, 나중에는 바꿀 수 없어요.';
   }
   $('#a-name').addEventListener('input', function () { if (!penOn) $('#a-pen').value = this.value.trim(); });
   $('#a-pen-b').addEventListener('click', function () {
