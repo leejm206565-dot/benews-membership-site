@@ -464,7 +464,7 @@ footer{margin:36px 0 30px;font-size:12.5px;color:var(--mute);text-align:center}
   function api(data) {
     data.website = '';
     if (TOKEN && !data.token) data.token = TOKEN;
-    try { var F = JSON.parse(ls('bx:first') || 'null'), LST = JSON.parse(ls('bx:last') || 'null'); data.fref = window.BXREF ? window.BXREF() : ''; data.fsrc = (LST && LST.src) || (F && F.src) || ''; } catch (e) {}   // [2026-11-27] 직원 링크 3일·가입 직전 마지막 경로   // [2026-11-20] 처음 들어온 경로(bxvis.js) → 가입 회원 '유입 경로·추천 직원'
+    try { var F = JSON.parse(ls('bx:first') || 'null'), LST = JSON.parse(ls('bx:last') || 'null'); var R3 = JSON.parse(ls('bx:ref3') || 'null'); data.fref = window.BXREF ? window.BXREF() : R3 && Date.now() - Number(R3.at) <= 30 * 86400000 ? R3.ref : ''; data.fsrc = (LST && LST.src) || (F && F.src) || ''; } catch (e) {}   // [2026-12-17] 카카오·네이버에서 돌아올 때는 bxvis.js 보다 먼저 보내서 직원 코드가 빠졌음 → 기억해 둔 값을 바로 읽음   // [2026-11-27] 직원 링크·가입 직전 마지막 경로   // [2026-11-20] 처음 들어온 경로(bxvis.js) → 가입 회원 '유입 경로·추천 직원'
     return fetch(EP, { method: 'POST', body: new URLSearchParams(data) }).then(function (r) { return r.json(); });
   }
   var ERR = { login: '로그인이 끝났어요. 다시 로그인해 주세요.', busy: '잠시 뒤 다시 시도해 주세요.', rate: '너무 여러 번 시도했어요. 1시간 뒤 다시 해 주세요.',
