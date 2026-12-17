@@ -1512,7 +1512,8 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
     try {   // [2026-11-25] 어느 경로·어느 직원 링크로 왔는지 함께 보냄(bxvis.js 가 기억)
       var F = JSON.parse(localStorage.getItem('bx:first') || 'null') || {};
       data.rcode = window.BXREF ? window.BXREF() : F.ref || '';   // [2026-12-17] 마지막 직원 링크부터 30일
-      if (F.src && !/[?&](src|utm_source|fbclid)=/.test(data.source)) data.source = F.src;
+      var F14 = JSON.parse(localStorage.getItem('bx:f14') || 'null');   // [2026-12-17 사장 지시] 첫 경로 2주
+      if (F14 && Date.now() - Number(F14.at) <= 14 * 86400000 && /[?&](src|utm_source|fbclid|oppref)=/.test(F14.src)) data.source = F14.src;
     } catch (e) {}
     if (fix) { data.action = 'fix'; data.receipt = fix; data.oldphone = f.getAttribute('data-oldphone') || ''; }
     if (!f._cid || f._cidKey !== JSON.stringify(data)) { f._cid = newCid(); f._cidKey = JSON.stringify(data); }

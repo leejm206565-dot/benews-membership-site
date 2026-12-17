@@ -44,24 +44,32 @@
   try {
     var F0 = JSON.parse(ls('bx:first') || 'null'), okR = /^[a-z0-9]{2,16}$/.test(rq);
     if (!F0 || (!F0.ref && okR)) {
-      var rh = ''; try { rh = document.referrer && new URL(document.referrer).hostname !== location.hostname ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      var rh = extHost();
       ls('bx:first', JSON.stringify({ ref: (F0 && F0.ref) || (okR ? rq : ''), src: (F0 && F0.src) || srcQ() || (rh ? '?src=' + rh : 'direct'), at: (F0 && F0.at) || Date.now() }));
     }
   } catch (e) {}
-  // [2026-11-27] 마지막으로 들어온 경로(사장 담당 신규 가입의 경로 = 가입 직전 마지막 방문). 탭의 첫 화면에서만, 우리 사이트 안 이동은 빼고
+  // [2026-12-17 사장 지시] 가입·결제에 적는 경로 = 첫 경로를 2주 동안(다른 경로로 다시 와도 그대로). 2주가 지나면 그때 새로 들어온 경로. 출처를 모르는 첫 방문은 2주 안에 아는 경로가 생기면 그것으로.
+  // 기간을 바꾸면 my.html·pay.html·openmedia.html·서버 FIRST_MS 도 같이
   try {
-    if (!sessionStorage.getItem('bx:sid')) {
-      var rh2 = ''; try { rh2 = document.referrer && new URL(document.referrer).hostname !== location.hostname ? new URL(document.referrer).hostname : ''; } catch (e) {}
-      if (!(document.referrer && !rh2)) ls('bx:last', JSON.stringify({ src: srcQ() || (rh2 ? '?src=' + rh2 : 'direct'), at: Date.now() }));
-    }
+    var KN = /[?&](src|utm_source|fbclid|oppref)=/, F = JSON.parse(ls('bx:f14') || 'null') || JSON.parse(ls('bx:first') || 'null'), q14 = srcQ(), rh2 = extHost();
+    if (!F || !(Date.now() - Number(F.at) <= 14 * 86400 * 1000)) F = null;
+    if (!KN.test(q14)) q14 = rh2 ? '?src=' + rh2 : '';
+    if (!F || (q14 && !KN.test(F.src))) F = { src: q14 || 'direct', at: Date.now() };
+    ls('bx:f14', JSON.stringify(F));
   } catch (e) {}
   // 세션(탭)마다 + 페이지마다 한 줄
   var sid = '';
   try { sid = sessionStorage.getItem('bx:sid') || ''; if (!sid) { sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); sessionStorage.setItem('bx:sid', sid); } } catch (e) { sid = rnd().slice(0, 12); }
   sid = sid + PC;
+  // 밖에서 들어온 사이트 이름. 우리 사이트·로그인·결제 회사에서 돌아온 것은 유입이 아님(서버 AN_OWN_HOSTS 와 같게)
+  function extHost() {
+    var h = ''; try { h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    return /(^|\.)openxcorp\.co\.kr$|^localhost$|^127\.|^(kauth|accounts|logins)\.kakao\.com$|^nid\.naver\.com$|toss(payments\.com|\.im)$/.test(h) ? '' : h;
+  }
   // 유입: 앱 안 브라우저가 링크 꼬리를 떼도 출처 표시
   function srcQ() {
     var q = (location.search || '').slice(0, 200);
+    if ((document.referrer || '').indexOf(location.origin + '/') === 0 && page !== 'openmedia' && !/[?&]s=/.test(q)) q = '';   // 우리 사이트 안에서 누른 링크의 ?src= 는 유입이 아님(오픈미디어로 자동으로 넘어온 것·결제 화면은 원래 경로가 붙어 있어 그대로)
     if (/[?&](src|utm_source)=/.test(q)) return q;
     var ua = navigator.userAgent || '', rf = document.referrer || '', add = '';
     if (/Barcelona/i.test(ua) || /threads\.(net|com)/i.test(rf)) add = 'utm_source=threads&utm_medium=app';
