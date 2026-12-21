@@ -31,7 +31,7 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYTK9ENDKF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DYTK9ENDKF',{page_location:location.origin+location.pathname});</script>
 <style>/* [2026-11-16] 요금제 비교 카드 */.pgrid[hidden]{display:none}.pgrid{margin-top:16px;display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.pgrid{grid-template-columns:repeat(3,1fr)}}.pcard{position:relative;display:flex;flex-direction:column;padding:16px 14px 14px;border-radius:16px;border:2px solid #D8D0BE;background:#fff;color:#111;text-decoration:none}.pcard[aria-current]{border-color:#0B6B3A!important;background:#F2F8F4!important;box-shadow:0 0 0 3px rgba(11,107,58,.15)}.pc-tag{align-self:flex-start;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#F1EEE6;color:#5E5A52}.pcard[data-sw="month"] .pc-tag{background:#0B6B3A;color:#fff}.pc-name{margin-top:8px;font-size:19px;font-weight:900}.pc-price{margin-top:2px;font-size:14px;color:#5E5A52}.pc-price b{font-size:24px;color:#111;font-weight:900}.pc-price small{display:block;font-size:11.5px;color:#8A867C}.pcard ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px;line-height:1.35}.pcard li{display:flex;gap:7px;align-items:flex-start}.pcard li i{font-style:normal;flex:none;width:16px;text-align:center;color:#0B6B3A;font-weight:900}.pcard li.pc-no{color:#B3AEA3}.pcard li.pc-no i{color:#C9C4B8}.pc-pay{margin-top:12px;font-size:12px;color:#8A867C}.pc-go{margin-top:10px;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;border:1.5px solid #0B6B3A;color:#0B6B3A;font-weight:800;font-size:14px}.pcard[aria-current] .pc-go{background:#0B6B3A;color:#fff}.pcard[aria-current] .pc-go{font-size:0}.pcard[aria-current] .pc-go::before{content:"✓ 선택한 요금제";font-size:14px}.pc-vat{margin-top:2px;font-size:12px;color:#8A867C}.pc-inc{margin:12px 0 0;align-self:flex-start;font-size:12.5px;font-weight:800;color:#0B6B3A;background:#E8F2EC;padding:3px 10px;border-radius:999px}.pcard ul{gap:8px;font-size:14.5px;line-height:1.4}.pcard li i{width:18px;height:18px;border-radius:50%;background:#0B6B3A;color:#fff;font-size:11px;line-height:18px;margin-top:1px}.pcard[data-sw="year"] .pc-tag{background:#FFF3C4;color:#5C4600}.pc-go{margin-top:auto}.pcard ul{margin-bottom:14px}@media(max-width:639px){.pcard{padding:16px}.pc-name{font-size:20px}}</style>
-<script>(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);})(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Di1Um8UxBx1DH6dSEKBYF1"});</script>
+<script>(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);})(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Di1Um8UxBx1DH6dSEKBYF1"});if(!/[?&](p=om_|r=OM-|renew=1)/.test(location.search))oaiq('measure','page_viewed',{type:'contents',contents:[{id:'pricing',name:'pricing',content_type:'page'}]});/* [12-21 사장 '품질 개선'] 요금제 화면 신호(개인정보 없음) */</script>
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
 <div id="testband" class="bg-[#FFF3C4] text-[#5C4600] text-center text-[14px] font-bold px-4 py-2" hidden>테스트 결제 모드 · 실제 돈이 오가지 않습니다</div>
@@ -225,6 +225,8 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
   function mark(n) { try { (window.__pf = window.__pf || {})[n] = Math.round(performance.timeOrigin + performance.now()); } catch (e) {} }   // 측정용 시각(브라우저 시계, ms). 화면 동작과 무관
   function ev(name, p) { try { if (window.gtag) { p = p || {}; p.src = SRC; gtag('event', name, p); } } catch (e) {} }
   // [2026-10-28] 시트 '결제분석' 기록: 결제 버튼 누름(click)·창에서 취소/실패(fail). 응답을 기다리지 않는다(화면 동작과 무관)
+  /* [12-21 사장 '이벤트 품질 개선'] 결제창을 연 순간 신호(개인정보 없음). 오픈미디어·재결제·미리보기는 빼고, 같은 주문은 한 번만 */
+  function oaCo() { try { if (!isOM && !renew && !demo && window.oaiq) oaiq('measure', 'checkout_started', { type: 'contents', contents: [{ id: String(S.pk || hintP || 'month'), name: String((PLANS[S.pk] || {}).name || S.pk || 'plan'), content_type: 'product' }] }, { event_id: 'co-' + rc }); } catch (e) {} }
   function pev(stage, code, msg) {
     try {
       var r = rc || (S && S.server && S.server.receipt) || ''; if (!r || demo) return;
@@ -259,6 +261,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
     var cur = sw.querySelector('[data-sw="' + hintP + '"]');
     if (cur) { cur.style.borderColor = '#0B6B3A'; cur.style.background = '#E4EFE6'; cur.setAttribute('aria-current', 'true'); }
     var D = { standard: 'Standard: 기사 송출 전용이에요. 주 2회 송출, 기자증·공연 티켓·복지몰은 없어요.', month: 'Pro: 기사 송출 횟수 제한 없음 + 기자증·공연 티켓·복지몰.', year: 'Max: Pro 혜택 모두 + 헬로벨 렌탈 회원 혜택, 1년 한 번 결제(자동 갱신 없음).' };
+    if (qs.get('s')) [].forEach.call(sw.querySelectorAll('a[data-sw]'), function (a) { a.href = '/pay?p=' + a.getAttribute('data-sw') + '&s=' + encodeURIComponent(SOURCE); });   // [12-20 승인] 요금제를 바꿔도 들어온 경로 유지
     /* 설명은 비교 카드가 대신 */
   })();
   if (rc === 'BAD' || (!rc && !hintP)) { bad('결제할 상품을 찾지 못했습니다.', '요금제를 다시 골라 주세요.', { label: '요금제 고르기' }); return; }
@@ -315,7 +318,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
   var LG = null; try { LG = JSON.parse(sessionStorage.getItem('bx:login') || 'null'); } catch (e) {}
   if (!LG || !LG.t) { try { var lt0 = localStorage.getItem('bx:my'), lw0 = JSON.parse(localStorage.getItem('bx:mywho') || 'null'); if (lt0) LG = { n: (lw0 && lw0.n) || '', e: (lw0 && lw0.e) || '', ph: (lw0 && lw0.ph) || '', t: lt0 }; } catch (e) {} }
   if (!isOM && !renew && !demo && !(LG && LG.t)) {   // [2026-11-24 사장 지시] 가격은 로그인 없이 보이게. 주문 생성·결제만 로그인 후
-    var sw0 = $('#plan-sw'), toLogin = function (p) { return '/my.html?next=pay&p=' + encodeURIComponent(p || hintP || 'month'); };
+    var sw0 = $('#plan-sw'), toLogin = function (p) { return '/my.html?next=pay&p=' + encodeURIComponent(p || hintP || 'month') + (qs.get('s') ? '&s=' + encodeURIComponent(SOURCE) : ''); };   // [12-20 승인] 들어온 경로가 로그인 단계에서 끊기지 않게
     sw0.hidden = false; $('#pay-load').hidden = true;
     $('#pay-kicker').textContent = '브랜드경제신문 기자단 · 요금제';
     $('#pay-h1').textContent = '요금제 안내';
@@ -526,7 +529,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
     sdk().catch(function () { S.fail = 'sdk'; stopWait('카드 등록 화면을 불러오지 못했습니다. 새로고침하거나 ' + PHONE + '로 알려 주세요.'); });
   }
   function openBilling() {
-    S.busy = true; sync(); pev('click');
+    S.busy = true; sync(); pev('click'); oaCo();
     // 고객 이름·이메일은 결제 전에 받지 않는다(토스 requestBillingAuth 의 customerName·customerEmail 은 선택값)
     sendWho();
     var wb = needWho ? whoVal() : null;
@@ -584,7 +587,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
   }
   function openWidget() {
     var j = S.server, plan = PLANS[S.pk];
-    S.busy = true; sync(); pev('click');
+    S.busy = true; sync(); pev('click'); oaCo();
     // 고객 이름·휴대폰은 결제 전에 받지 않는다(결제위젯 requestPayment 의 customerName·customerMobilePhone 은 선택값)
     sendWho();
     var ww = needWho ? whoVal() : null;
