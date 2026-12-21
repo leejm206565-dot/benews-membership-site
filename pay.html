@@ -328,6 +328,10 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
     go0.className = 'mt-6 flex items-center justify-center w-full min-h-[56px] rounded-xl bg-rep hover:bg-rep-dark text-white text-[18px] font-extrabold';
     go0.setAttribute('data-cta', 'price-login');
     $('#plan-desc').after(go0);
+    var sf0 = document.createElement('p'); sf0.setAttribute('data-note', 'price-safe');   // [12-21 사장 '계약 나오게 고쳐'] 요금제 화면에서 13명 중 10명이 멈춤 → 주문 화면·약관에 이미 있는 문장을 앞으로(새 약속 아님)
+    sf0.textContent = '월 요금제(Standard·Pro)는 최소 이용 기간이 없어요. 그만두고 싶을 때 다음 결제일 3영업일 전까지 알려 주시면 그다음 달부터는 결제되지 않아요. 결제는 카드로만 돼요.';
+    sf0.style.cssText = 'margin-top:20px;padding:12px 14px;border-radius:12px;background:#E4EFE6;color:#0B3D22;font-size:15px;line-height:1.6;font-weight:600';
+    go0.before(sf0);
     var kk0 = document.createElement('a'); kk0.href = KAKAO; kk0.target = '_blank'; kk0.rel = 'noopener'; kk0.textContent = '가입 전에 카톡으로 물어보기';   // [2026-12-03 사장 지시 ㉢]
     kk0.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:12px;border-radius:12px;background:#FEE500;color:#191919;font-size:16px;font-weight:800;text-decoration:none'; kk0.setAttribute('data-cta', 'price-kakao');
     go0.after(kk0);
