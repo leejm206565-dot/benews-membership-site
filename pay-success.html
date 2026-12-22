@@ -105,6 +105,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
   function show(id) { ['v-wait', 'v-ok', 'v-ng'].forEach(function (x) { $('#' + x).hidden = x !== id; }); var el = $('#' + id); try { el.focus({ preventScroll: true }); } catch (e) {} }
 
   var timer = null;
+  function oaEid(k) { var n = 'bx:oe:' + k, v = oaEid[n] || ''; try { v = v || localStorage.getItem(n) || ''; } catch (e) {} if (!v) { v = Math.random().toString(36).slice(2, 12); try { localStorage.setItem(n, v); } catch (e) {} } return (oaEid[n] = v); }   // [12-22] 광고 신호 번호는 무작위(접수번호·주문번호를 OpenAI에 보내지 않음). 같은 주문은 같은 번호라 두 번 세지 않음
   function ok(j) {
     var p = j.p || guessP, r = j.receipt || rc;
     if (j.renew) {   // 1년 재결제: 회원 등록으로 보내지 않는다
@@ -120,7 +121,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
       $('#stay').hidden = true; $('#auto').textContent = '';
       show('v-ok'); return;
     }
-    try { oaiq('measure', 'subscription_created', { type: 'plan_enrollment', plan_id: 'reporter_' + (p || 'year'), amount: Math.round(Number(j.amount || amount)) || 0, currency: 'KRW' }, { event_id: 'pay-' + orderId }); } catch (e) {}   // [12-14 사장] 챗GPT 광고 결제 완료 전환
+    try { oaiq('measure', 'subscription_created', { type: 'plan_enrollment', plan_id: 'reporter_' + (p || 'year'), amount: Math.round(Number(j.amount || amount)) || 0, currency: 'KRW' }, { event_id: 'pay-' + oaEid(orderId) }); } catch (e) {}   // [12-14 사장] 챗GPT 광고 결제 완료 전환
     try { sessionStorage.setItem('bx:paid:' + orderId, JSON.stringify({ receipt: r, p: p, amount: j.amount || Number(amount) })); } catch (e) {}
     try { if (paymentKey) sessionStorage.setItem('bx:proof:' + r, paymentKey); } catch (e) {}
     try { localStorage.setItem('bx:pending', JSON.stringify({ r: r, p: p, at: Date.now(), proof: paymentKey || '' })); } catch (e) {}   // [2026-11-03 사장 지시] 결제한 기기가 접수번호를 기억 → 창을 닫아도 홈페이지에서 '정보 입력 이어 하기'   // [payflow_1020] 결제 증빙(결제 키): 회원 등록에서 '결제한 사람' 확인

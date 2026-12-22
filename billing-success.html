@@ -22,7 +22,7 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
 <link rel="stylesheet" href="css/payflow.css"><!-- [payflow_1020] 미리 구운 Tailwind(속도). 새 클래스를 쓰면 output/tools/bake_payflow_css.py 실행 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYTK9ENDKF"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DYTK9ENDKF',{page_location:location.origin+location.pathname});</script>
-<script>(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f);})(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"Di1Um8UxBx1DH6dSEKBYF1"});</script>
+<!-- [12-22 사장 결정 B] 이름·연락처 입력칸이 있는 화면이라 OpenAI 광고 측정 도구(픽셀)를 넣지 않음: 자동 고급 매칭이 입력칸 값을 해시로 보냄. OpenAI가 서버에서 꺼 주면 다시 넣음 -->
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
@@ -162,6 +162,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
 
   var timer = null, lastP = ''; try { lastP = (JSON.parse(sessionStorage.getItem('bx:lastpay') || '{}') || {}).p || ''; } catch (e) {}
   if (lastP === 'standard') again = again.replace('p=month', 'p=standard');
+  function oaEid(k) { var n = 'bx:oe:' + k, v = oaEid[n] || ''; try { v = v || localStorage.getItem(n) || ''; } catch (e) {} if (!v) { v = Math.random().toString(36).slice(2, 12); try { localStorage.setItem(n, v); } catch (e) {} } return (oaEid[n] = v); }   // [12-22] 광고 신호 번호는 무작위(접수번호·주문번호를 OpenAI에 보내지 않음). 같은 주문은 같은 번호라 두 번 세지 않음
   function ok(j) {
     var seen = ''; try { seen = sessionStorage.getItem('bx:billdone:' + rc); } catch (e) {}   // 새로고침이면 광고 전환을 다시 보내지 않는다
     try { sessionStorage.setItem('bx:bill', JSON.stringify({ ck: ck, ak: '' })); sessionStorage.setItem('bx:billdone:' + rc, JSON.stringify({ card: j.card || '', next: j.next || '', p: j.p || '', amount: j.amount || 0 })); } catch (e) {}
@@ -172,7 +173,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
     }
     var std = (j.p || lastP) === 'standard', amt = Number(j.amount) || (std ? 22000 : 55000);   // [2026-12-16] Standard 도 Pro 55,000원으로 보이던 것
     $('#o-name').textContent = std ? '기자단 Standard · 월' : '기자단 Pro · 월'; $('#o-amt').textContent = amt.toLocaleString('ko-KR') + '원 (VAT 포함)';
-    try { if (!demo && !seen) oaiq('measure', 'subscription_created', { type: 'plan_enrollment', plan_id: std ? 'reporter_standard' : 'reporter_month', amount: amt, currency: 'KRW' }, { event_id: 'bill-' + rc }); } catch (e) {}   // [12-14 사장] 챗GPT 광고 결제 완료 전환
+    try { if (!demo && !seen) oaiq('measure', 'subscription_created', { type: 'plan_enrollment', plan_id: std ? 'reporter_standard' : 'reporter_month', amount: amt, currency: 'KRW' }, { event_id: 'bill-' + oaEid(rc) }); } catch (e) {}   // [12-14 사장] 챗GPT 광고 결제 완료 전환
     try { localStorage.setItem('bx:pending', JSON.stringify({ r: rc, p: std ? 'standard' : 'month', at: Date.now(), proof: ck || '' })); } catch (e) {}   // [2026-11-03 사장 지시] 결제한 기기가 접수번호를 기억 → 창을 닫아도 홈페이지에서 '정보 입력 이어 하기'
     $('#o-card').textContent = j.card || '등록하신 카드';
     $('#o-next').textContent = j.next || '';
