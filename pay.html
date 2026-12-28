@@ -61,6 +61,8 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
     <p class="flex items-center gap-3 text-[15px] text-mute"><span class="spin" aria-hidden="true"></span>결제 화면을 준비하고 있습니다…</p>
   </div>
 
+  <p id="pay-slow" class="rounded-xl bg-[#FFF3C4] px-3 py-2 text-[14px] font-bold text-[#5C4600] leading-relaxed shadow-soft" style="position:fixed;left:12px;right:12px;top:68px;z-index:60;max-width:640px;margin:0 auto" role="status" hidden>현재 서버 오류로 접수번호 확인이 늦어지고 있어요. 자동으로 다시 시도하고 있으니 잠시만 기다려 주세요.</p>
+
   <div id="pay-bad" class="mt-6 rounded-2xl bg-white p-5 shadow-soft" hidden>
     <p class="text-[17px] font-bold" id="bad-title">결제할 신청 정보를 찾지 못했습니다.</p>
     <p class="mt-1 text-[15px] text-mute" id="bad-msg">요금제를 다시 골라 주세요.</p>
@@ -243,6 +245,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
     $('#bad-go').href = opt.href || HOME;
     $('#bad-go').textContent = opt.label || '상품 화면으로 가기';
     $('#bad-retry').hidden = !opt.retry;
+    if (opt.retry) $('#pay-bad').scrollIntoView({ block: 'center' });   // 휴대폰에서는 요금제 카드 아래(화면 밖)에 떠서 못 봄
     $('#bad-alt').hidden = !opt.alt; if (opt.alt) { $('#bad-alt').href = opt.alt.href; $('#bad-alt').textContent = opt.alt.label; }
     if (S) { S.go = false; S.busy = false; sync(); }   // [paybtn_1020] 결제 대기 중이던 클릭 취소(서버 실패 안내는 지금과 같은 문구)
   }
@@ -290,6 +293,27 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
         .then(function (res) { return res.text(); })
         .then(function (tx) { clearTimeout(t); var j = JSON.parse(tx); if (!j || typeof j.ok !== 'boolean') throw new Error('nojson'); resolve(j); })
         .catch(function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+  /* [2026-12-28 사장 지시] 12-24 구글 서버가 멈춰 '접수번호 확인 중…'에서 결제를 못 함 → 20초 넘게 답이 없으면(정상은 길어도 17초쯤) 안내를 띄우고 같은 cid 로 또 보낸다(최대 3번, 먼저 온 답을 씀) */
+  function askServer(data) {
+    return new Promise(function (resolve, reject) {
+      var left = 3, open = 0, done = false, busy = null, tm;
+      function slow(on) { $('#pay-slow').hidden = !on; }
+      function end(fn, v) { if (done) return; done = true; clearTimeout(tm); slow(false); fn(v); }
+      function failed() {
+        if (done || open) return;
+        if (!left) { if (busy) end(resolve, busy); else end(reject, new Error('timeout')); return; }
+        clearTimeout(tm); tm = setTimeout(go, 1500);
+      }
+      function go() {
+        if (done || !left) return;
+        left--; open++;
+        clearTimeout(tm); tm = setTimeout(function () { slow(true); go(); }, 20000);
+        postOnce(data, 40000).then(function (j) { open--; if (j.error === 'busy' || j.error === 'server') { busy = j; failed(); } else end(resolve, j); }, function () { open--; failed(); });
+      }
+      setTimeout(function () { if (!done) slow(true); }, 20000);   // 새로고침한 손님은 서버가 17초쯤마다 busy 로 답해 위 20초를 못 채움 → 처음부터 20초면 안내
+      go();
     });
   }
   function errText(e) { return e ? [e.code, e.message].filter(Boolean).join(' · ') : ''; }
@@ -640,7 +664,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
       case 'disabled':
         if (pk === 'year' || (!pk && S.pk === 'year')) { if (!S.pk) shell('year'); j.preview = true; j.p = 'year'; onServer(j); return; }   // [fix1019] 1년: 위젯은 보이고 승인 단계에서만 안내
         bad('결제 연결을 준비하고 있습니다.', PHONE + '로 알려 주시면 바로 안내해 드립니다.' + (j.receipt || rc ? ' (접수번호 ' + (j.receipt || rc) + ')' : '')); return;
-      case 'busy': bad('결제 요청이 잠시 몰렸습니다.', '잠시 뒤 [다시 시도]를 눌러 주세요. 계속 안 되면 ' + PHONE + '로 알려 주세요.', { retry: true }); return;
+      case 'busy': case 'server': bad(SRV_BAD[0], SRV_BAD[1], { retry: true }); return;
       case 'notfound': bad('신청 정보를 찾지 못했습니다.', '접수번호 ' + rc + '의 신청이 없습니다. 상품 화면에서 다시 시작해 주세요.'); return;
       default: bad('결제 정보를 확인하지 못했습니다.', '잠시 뒤 다시 시도해 주세요. 계속 안 되면 ' + PHONE + '로 알려 주세요.', { retry: true });
     }
@@ -669,8 +693,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
       req = { action: 'order_start', track: TRACK, p: hintP, source: src14, cid: o.cid, rcode: rcode, mytok: (LG && LG.t) || '', website: '' };
     }
     mark('req');
-    postOnce(req)
-      .catch(function () { return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return postOnce(req); }); })   // 1회 재시도(같은 cid)
+    askServer(req)
       .then(function (j) {
         if (req.action === 'order_start' && j.ok && j.receipt) {
           setOrd({ cid: req.cid, r: j.receipt });
@@ -678,8 +701,9 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
         }
         handle(j, !!st);
       })
-      .catch(function () { bad('결제 정보를 확인하지 못했습니다.', '인터넷 연결을 확인한 뒤 [다시 시도]를 눌러 주세요. 계속 안 되면 ' + PHONE + '로 알려 주세요.', { retry: true }); });
+      .catch(function () { bad(SRV_BAD[0], SRV_BAD[1], { retry: true }); });
   }
+  var SRV_BAD = ['현재 서버 오류로 문제가 있어요.', '잠시 후 [다시 시도]를 눌러 주세요. 계속 안 되면 ' + PHONE + '로 알려 주세요.'];
   $('#bad-retry').addEventListener('click', function () { $('#pay-bad').hidden = true; if (S.pk) $('#pay-main').hidden = false; start(); });
   $('#terms-agree').addEventListener('change', sync);
 

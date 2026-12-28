@@ -279,7 +279,7 @@ const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPac_qwfiW7pf0N
       case 'plan':
         ng('Standard·Pro 신청이 아닙니다', '이 신청은 Max(1년)라서 카드 자동결제를 하지 않았습니다. Max 결제 화면으로 이동해 주세요.', 'PLAN', { href: 'pay.html?r=' + encodeURIComponent(rc) + '&p=year', label: 'Max 결제 화면으로' }); return;
       default:
-        ng('결제 확인이 끝나지 않았습니다', '잠시 뒤 다시 시도해 주세요. 다시 눌러도 두 번 결제되지 않습니다.', String(j.error || ''), { retry: 'retry', retryLabel: '결제 확인 다시 시도' });
+        ng(/^(busy|server)$/.test(j.error) ? '현재 서버 오류로 문제가 있어요' : '결제 확인이 끝나지 않았습니다', '잠시 뒤 다시 시도해 주세요. 다시 눌러도 두 번 결제되지 않습니다.', String(j.error || ''), { retry: 'issue', retryLabel: '결제 확인 다시 시도' });   // [2026-12-28] 'retry' 는 카드 열쇠가 저장된 뒤에만 됨 → 앞 요청이 잠금을 쥔 동안 온 손님은 계속 실패했음
     }
   }
 
