@@ -483,7 +483,8 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
     $('#all-agree-txt').innerHTML = isOM   // [2026-11-25 사장 지시] 오픈미디어도 동의 1개로
       ? '<b>[필수] 이용약관·환불정책·24개월 약정·카드 자동결제 동의</b> — <a href="terms.html#a21" target="_blank" rel="noopener" class="underline">이용약관 제21조</a>·<a href="refund.html#openmedia" target="_blank" rel="noopener" class="underline">환불정책 8항</a>을 확인했으며, <b>24개월 약정</b>으로 오늘 ' + won(PLANS[pk].amount) + ', 2회차(신문사 제작 완료 1개월 뒤)부터 매월 ' + won(PLANS[pk].amount) + '(VAT 포함)이 등록한 카드로 자동 결제되는 것에 동의합니다. 24개월 뒤에는 월 단위로 연장 여부를 정할 수 있어요.'
       : bill
-      ? '<b>[필수] 이용약관·환불정책·카드 CMS 결제 동의</b> — ' + T + '을 확인했으며, 매월 ' + seoulDay() + '일 ' + won(PLANS[pk].amount) + '(VAT 포함)이 등록한 카드로 자동 결제되는 것에 동의합니다. 해지는 다음 결제일 3영업일 전까지 신청해 주세요.'
+      ? '<b>[필수] 이용약관·환불정책·카드 CMS 결제 동의</b> — ' + T + '을 확인했으며, 매월 ' + seoulDay() + '일 ' + won(PLANS[pk].amount) + '(VAT 포함)이 등록한 카드로 자동 결제되는 것에 동의합니다. 해지는 다음 결제일 3영업일 전까지 신청해 주세요.' +
+        (new Date(Date.now() + 324e5).toISOString() >= '2027-01-05' ? ' 결제가 안 되면 <b>결제되거나 해지할 때까지 5일마다 같은 카드로 다시 결제</b>하고, 다음 결제일까지 안 되면 <b>지난달 이용료와 이번 달 이용료를 한 달 치씩 따로(' + won(PLANS[pk].amount) + '씩 2건) 결제</b>해요. 금액과 날짜는 7일 전까지 알려 드려요.' : '')   // [2026-12-29] 약관 제7조 재결제가 시작되는 날(한국 시각)부터 보임
       : '<b>[필수] 이용약관·환불정책 동의</b> — ' + T + '을 확인했으며 동의합니다.';
     box.hidden = false; if (who) box.parentNode.insertBefore(box, who.nextSibling);
     $('#all-agree').addEventListener('change', function () { var v = this.checked; if (v) step('pay-agree'); ['#terms-agree', '#bill-agree'].forEach(function (q) { var e = $(q); if (e) e.checked = v; }); sync(); });
