@@ -142,6 +142,7 @@ h1,h2,h3{word-break:keep-all;text-wrap:balance;letter-spacing:-.02em}
         <span class="text-[15px] leading-relaxed" id="all-agree-txt"></span>
       </label>
       <div id="privacy-slot"></div>
+      <p id="pay-late" class="mt-3 rounded-xl p-3 text-[15px] leading-relaxed" style="background:#FFF6D6" role="status" hidden>지금 신문사 접속 문제로 <b>기자단 아이디 발급이 하루쯤 늦어질 수 있어요.</b> 결제는 정상이에요.</p>
     </section>
     <!-- [payflow_1020] 접수 폼이 없어져 약관·환불 동의를 결제 화면에서 받는다(개인정보는 결제 후 회원 등록에서) -->
     <label id="terms-box" class="mt-4 flex items-start gap-3 rounded-xl border-2 border-line bg-white p-3 cursor-pointer has-[:checked]:border-rep" hidden>
@@ -531,6 +532,7 @@ const WIDGET_VARIANT = 'BRGD_YEAR';   // 1년 결제 UI variantKey (사장이 op
     rc = j.receipt || rc;
     $('#s-rc').textContent = rc;
     S.server = j;
+    $('#pay-late').hidden = !j.late || renew;   // [2026-12-29] 신문사 연결이 3시간 넘게 안 될 때만 서버가 알려 줌
     try { history.replaceState(null, '', location.pathname + '?r=' + encodeURIComponent(rc) + '&p=' + S.pk + (renew ? '&renew=1' : '')); } catch (e) {}
     try { sessionStorage.setItem('bx:lastpay', JSON.stringify({ r: rc, p: S.pk, renew: j.renew ? 1 : 0 })); } catch (e) {}
     if (j.renew) {
